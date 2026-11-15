@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import RebrandHome, { RebrandHeader, RebrandFooter, LingoSlideCase, RebrandContact } from "./rebrand/Rebrand";
+import RebrandHome, { RebrandHeader, RebrandFooter, LingoSlideCase, LingoSlideBooksCase, RebrandContact } from "./rebrand/Rebrand";
+import { booksPath, featuredProducts } from "./rebrand/featuredProducts";
 import { content as rebrandContent } from "./rebrand/content";
 import ArchivePage from "./ArchivePage";
 import { getArchivePage, archiveNavigation } from "./archiveData";
@@ -1584,6 +1585,15 @@ const resumeContent = {
   },
 };
 
+function hashTarget(hash) {
+  if (!hash) return null;
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
 function App() {
   const [lang, setLang] = useState(() => { try { return localStorage.getItem("sergey-language") === "en" ? "en" : "ru"; } catch { return "ru"; } });
   const [path, setPath] = useState(() => window.location.pathname);
@@ -1595,6 +1605,7 @@ function App() {
     [lang],
   );
   const isLingoPage = path.replace(/\/$/, "") === "/case/lingoslide";
+  const isBooksPage = path.replace(/\/$/, "") === booksPath;
   const isResumePage = path.replace(/\/$/, "") === "/resume";
   const isIgmsCasePage = path.replace(/\/$/, "") === "/case/igms";
   const isEnterpriseCasePage = path.replace(/\/$/, "") === "/case/enterprise";
@@ -1606,12 +1617,13 @@ function App() {
   const isArchivePage = Boolean(archiveMatch) && archiveNavigation.some(item => item.slug === archiveSlug);
   const isCasePage = isIgmsCasePage || isEnterpriseCasePage || isDiagnosticsCasePage || isRagCasePage || isSocialCasePage;
   const isHomePage = path === "/";
-  const isNotFound = !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage;
+  const isNotFound = !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage && !isBooksPage;
   const pageMeta = (() => {
-    const homeTitle = lang === "ru" ? "Серёга — есть идея! | Сергей Остаев, Product Builder" : "Sergey — got an idea! | Product Builder";
+    const homeTitle = lang === "ru" ? "Сергей Остаев — создание и запуск цифровых продуктов" : "Sergey Ostaev — building and launching digital products";
     if (isNotFound) return { title: lang === "ru" ? "Страница не найдена" : "Page not found", description: lang === "ru" ? "Перейдите к актуальным проектам Сергея Остаева." : "Explore Sergey Ostaev’s current projects." };
     if (isHomePage) return { title: homeTitle, description: rebrandContent[lang].lead + " " + rebrandContent[lang].intro };
     if (isLingoPage) return { title: "LingoSlide", description: rebrandContent[lang].caseLead };
+    if (isBooksPage) return { title: "LingoSlide Books", description: featuredProducts[lang].booksText };
     if (isResumePage) return { title: `${resumeContent[lang].title} — ${t.resumeButton}`, description: resumeContent[lang].summary };
     if (isIgmsCasePage) return { title: igmsCase[lang].title, description: igmsCase[lang].subtitle };
     if (isEnterpriseCasePage) return { title: enterpriseCase[lang].title, description: enterpriseCase[lang].subtitle };
@@ -1695,19 +1707,20 @@ function App() {
   useEffect(() => {
     if (!window.location.hash) return undefined;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView({ block: "start" });
+      hashTarget(window.location.hash)?.scrollIntoView({ block: "start" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, [path]);
 
   useEffect(() => {
     const handleInternalNavigation = (event) => {
-      const anchor = event.target.closest("a[href]");
+      const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!anchor || event.defaultPrevented || anchor.target === "_blank" || anchor.hasAttribute("download") || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin || /\.[a-z0-9]+$/i.test(url.pathname)) return;
 
+      const routeChanged = url.pathname !== window.location.pathname;
       event.preventDefault();
       window.history.pushState({}, "", `${url.pathname}${url.search}${url.hash}`);
       setPath(url.pathname);
@@ -1715,8 +1728,16 @@ function App() {
 
       window.requestAnimationFrame(() => {
         if (url.hash) {
-          document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          const target = hashTarget(url.hash);
+          if (target && !target.hasAttribute("tabindex")) target.tabIndex = -1;
+          target?.focus({ preventScroll: true });
+          target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
         } else {
+          if (routeChanged) {
+            const main = document.getElementById("main-content");
+            if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
+            main?.focus({ preventScroll: true });
+          }
           window.scrollTo({ top: 0, behavior: "auto" });
         }
       });
@@ -1753,6 +1774,8 @@ function App() {
         <NotFound lang={lang} />
       ) : isLingoPage ? (
         <LingoSlideCase lang={lang} />
+      ) : isBooksPage ? (
+        <LingoSlideBooksCase lang={lang} />
       ) : isResumePage ? (
         <ResumePage data={resumeContent[lang]} />
       ) : isIgmsCasePage ? (

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { content, telegram, channel, store, messageLink } from './content';
 import { lingoCaseContent, productSite } from './lingoCaseContent';
+import { booksApp, booksPath, featuredProducts } from './featuredProducts';
 import igms from '../assets/igms-cover.png';
 import diagnostics from '../assets/diagnostics-cover.png';
 
@@ -47,10 +48,12 @@ export function RebrandHeader({ lang, setLang, path }) {
   const t = content[lang];
   const [open, setOpen] = useState(false);
   const button = useRef(null);
+  const nav = useRef(null);
 
   useEffect(() => setOpen(false), [path, lang]);
   useEffect(() => {
     if (!open) return undefined;
+    nav.current?.querySelector('a')?.focus();
     const escape = (e) => {
       if (e.key === 'Escape') {
         setOpen(false);
@@ -61,14 +64,14 @@ export function RebrandHeader({ lang, setLang, path }) {
     return () => document.removeEventListener('keydown', escape);
   }, [open]);
 
-  const ids = ['cases', 'process', 'about', 'cv', 'services'];
+  const ids = ['now', 'process', 'about', 'cv', 'services'];
 
   return (
     <>
-      <a className="rb-skip" href="#main-content" onClick={() => document.getElementById('main-content')?.focus()}>{t.skip}</a>
+      <a className="rb-skip" href="#main-content">{t.skip}</a>
       <header className="rb-header">
         <Brand t={t} />
-        <nav aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'} className={`rb-nav ${open ? 'is-open' : ''}`} id="rb-navigation">
+        <nav ref={nav} aria-label={lang === 'ru' ? 'Основная навигация' : 'Main navigation'} className={`rb-nav ${open ? 'is-open' : ''}`} id="rb-navigation">
           {t.nav.map((text, i) => <a href={`/#${ids[i]}`} key={text} onClick={() => setOpen(false)}>{text}</a>)}
         </nav>
         <div className="rb-header-actions">
@@ -89,18 +92,14 @@ function Hero({ t }) {
   return (
     <section className="rb-hero" aria-labelledby="hero-title">
       <div className="rb-hero-copy">
-        <Label>PRODUCT BUILDER · CREATIVE LEAD</Label>
         <h1 id="hero-title">{t.hero[0]}<br /><span>{t.hero[1]}</span></h1>
         <p className="rb-hero-lead">{t.lead}</p>
         <p className="rb-hero-intro">{t.intro}</p>
-        <div className="rb-actions"><LinkButton href="/#cases">{t.see}</LinkButton><a className="rb-text-link" href="/#contact">{t.discuss}<Icon /></a></div>
-        <div className="rb-hero-foot"><span className="rb-live-dot" /> {t.name}<span className="rb-hero-foot-separator">/</span><span>Design. Build. Repeat.</span></div>
+        <div className="rb-actions"><LinkButton href="/#now">{t.see}</LinkButton><a className="rb-text-link" href="/#contact">{t.discuss}<Icon /></a></div>
       </div>
       <div className="rb-portrait-wrap">
-        <span className="rb-portrait-label">IDEAS INTO REALITY — VOL. 01</span>
         <img className="rb-portrait" src="/rebrand/sergey-portrait.webp" alt={t.portrait} fetchPriority="high" width="960" height="1280" />
         <p className="rb-handwritten rb-hero-note">{t.note}</p>
-        <div className="rb-portrait-caption"><Icon name="lightbulb" /><span>{t.caption}</span></div>
       </div>
     </section>
   );
@@ -111,37 +110,54 @@ function Proof({ t }) {
     <section className="rb-proof" aria-label={t.name}>
       <span className="rb-proof-caption">{t.name}<br /><span>Product Builder</span></span>
       {t.proof.map(([value, label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}
-      <a href="/case/lingoslide" className="rb-proof-product"><img src="/rebrand/lingoslide-icon.webp" width="42" height="42" alt="" /><span>LingoSlide<small>Android · RuStore <Icon name="arrow-up-right" /></small></span></a>
     </section>
   );
 }
 
 function Status({ item, t }) {
-  return <span className={`rb-status rb-status-${item.status.toLowerCase()}`} title={t.statusLabels[item.status]}><span />{item.status}</span>;
+  return <span className={`rb-status rb-status-${item.status.toLowerCase()}`}><span />{t.statusLabels[item.status]}</span>;
+}
+
+function FeaturedProducts({ lang }) {
+  const t = featuredProducts[lang];
+  const products = [
+    { id: 'android', name: 'LingoSlide', platform: t.android, text: t.androidText, href: '/case/lingoslide', action: t.download, external: store, image: 'lingoslide-device-home.webp', width: 1122, height: 1402 },
+    { id: 'books', name: 'LingoSlide Books', platform: t.books, text: t.booksText, href: booksPath, action: t.read, external: booksApp, image: 'lingoslide-books-library.png', width: 430, height: 932 },
+  ];
+  return (
+    <section className="rb-section rb-featured" id="now" aria-labelledby="featured-title">
+      <div className="rb-section-heading"><h2 id="featured-title">{t.heading}</h2><p>{t.intro}</p></div>
+      <div className="rb-featured-grid">
+        {products.map((product) => (
+          <article className={`rb-featured-project rb-featured-${product.id}`} key={product.href}>
+            <div className="rb-featured-art">
+              {product.id === 'books' && <img className="rb-featured-book" src="/rebrand/lingoslide-books-mitten.webp" alt="" width="720" height="1080" loading="lazy" />}
+              <img className="rb-featured-screen" src={`/rebrand/${product.image}`} alt="" width={product.width} height={product.height} loading="lazy" />
+            </div>
+            <div className="rb-featured-copy">
+              <h3><a href={product.href} translate="no">{product.name}<Icon name="arrow-right" /></a></h3>
+              <p className="rb-featured-platform">{product.platform}</p>
+              <p>{product.text}</p>
+              <a className="rb-text-link" href={product.external}>{product.action}<Icon /></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <a className="rb-text-link rb-featured-work" href="#cases">{lang === 'ru' ? 'Смотреть другие кейсы' : 'Explore other case studies'}<Icon name="arrow-down" /></a>
+    </section>
+  );
 }
 
 function NowBuilding({ t }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(null);
   return (
-    <section className="rb-section rb-now" id="now">
-      <div className="rb-section-heading"><div><Label>{t.nowLabel}</Label><h2>{t.nowTitle}</h2></div><p>{t.nowText}</p></div>
-      <div className="rb-now-grid">
-        <a href="/case/lingoslide" className="rb-product-feature">
-          <div className="rb-product-copy">
-            <span className="rb-small-tag">{t.own} <span>01</span></span>
-            <h3>LingoSlide<span className="rb-circle-link"><Icon /></span></h3>
-            <p>{t.lingoDesc}</p>
-            <div className="rb-product-tags"><span>Android</span><span>5000 {t === content.ru ? 'слов' : 'words'}</span><span>A1–C1</span></div>
-          </div>
-          <div className="rb-feature-device"><img src="/rebrand/lingoslide-device-home.webp" alt={t.imageAlt} loading="lazy" width="1122" height="1402" /></div>
-          <span className="rb-feature-footer"><span className="rb-live-dot" /> SHIPPED / RUSTORE</span>
-        </a>
+    <section className="rb-section rb-now" id="workshop">
+      <div className="rb-section-heading"><h2>{t.nowTitle}</h2><p>{t.nowText}</p></div>
         <div className="rb-project-notebook">
-          <div className="rb-notebook-heading"><span>{t === content.ru ? 'Открытая мастерская' : 'An open workshop'}</span><span>2026</span></div>
           {t.nowRows.map((item, i) => (
             <div className={`rb-project-row ${active === i ? 'is-active' : ''}`} key={item.name}>
               <button type="button" aria-expanded={active === i} aria-controls={`project-detail-${i}`} onClick={() => setActive(active === i ? null : i)}>
-                <span className="rb-row-icon">{i === 0 ? <img src="/rebrand/lingoslide-icon.webp" width="40" height="40" alt="" /> : <Icon name={item.icon} />}</span>
+                <span className="rb-row-icon"><Icon name={item.icon} /></span>
                 <span className="rb-row-name"><strong>{item.name}</strong><small>{item.desc}</small></span>
                 <Status item={item} t={t} />
                 <Icon name={active === i ? 'minus' : 'plus'} />
@@ -160,13 +176,28 @@ function NowBuilding({ t }) {
           <a className="rb-next-idea" href="/#contact"><Icon name="plus" /><span>{t === content.ru ? 'Следующая идея может быть нашей.' : 'The next idea could be ours.'}</span><Icon /></a>
           <p className="rb-handwritten rb-notebook-note">{t === content.ru ? 'Делаю. Проверяю. Пробую снова.' : 'Build. Test. Try again.'}</p>
         </div>
-      </div>
     </section>
   );
 }
 
 function Process({ t }) {
-  return <section className="rb-section rb-process" id="process"><div className="rb-section-heading"><div><Label>{t.processLabel}</Label><h2 className="rb-multiline">{t.processTitle}</h2></div><span className="rb-handwritten">{t === content.ru ? 'И повторяю снова!' : 'And do it all again!'}</span></div><div className="rb-process-grid">{t.steps.map(([title, text, icon], i) => <article key={title}><div className="rb-step-top"><Icon name={icon} /><span>0{i + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div></section>;
+  return (
+    <section className="rb-section rb-process" id="process" aria-labelledby="process-title">
+      <div className="rb-section-heading">
+        <h2 id="process-title">{t.processTitle}</h2>
+        <p>{t.processIntro}</p>
+      </div>
+      <div className="rb-process-grid">
+        {t.steps.map(({ title, text, example, href }) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <a className="rb-text-link" href={href}>{example}<Icon name="arrow-right" /></a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 const coverNumbers = { enterprise: '01', rag: '02', igms: '03', diagnostics: '04' };
@@ -184,15 +215,23 @@ function CaseCover({ project }) {
 }
 
 function SelectedWork({ t }) {
-  return <section className="rb-section rb-work" id="cases"><div className="rb-section-heading"><div><Label>{t.workLabel}</Label><h2>{t.workTitle}</h2></div><a href="/archive/studio" className="rb-text-link">{t.archive}<Icon /></a></div><p className="rb-work-intro">{t.workText}</p><div className="rb-work-grid">{t.projects.map((p) => <a className={`rb-work-card rb-work-${p.id}`} key={p.id} href={`/case/${p.id}`}><CaseCover project={p} /><div className="rb-work-meta"><span>{p.tag}</span><span>{p.name}</span></div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div></section>;
-}
-
-function ProductStory({ t }) {
-  return <section className="rb-section rb-story"><div className="rb-story-copy"><Label>{t.storyLabel}</Label><h2 className="rb-multiline">{t.storyTitle}</h2><p>{t.storyText}</p><div className="rb-story-facts">{t.storyFacts.map(([v, l]) => <div key={v}><strong>{v}</strong><span>{l}</span></div>)}</div><div className="rb-actions"><LinkButton href="/case/lingoslide">{t.storyCta}</LinkButton><a className="rb-text-link" href={store} target="_blank" rel="noreferrer">RuStore<Icon /></a></div></div><div className="rb-story-visual"><img src="/rebrand/lingoslide-device-path.webp" alt={t.imageAlt} loading="lazy" width="1122" height="1402" /></div></section>;
+  return <section className="rb-section rb-work" id="cases"><div className="rb-section-heading"><h2>{t.workTitle}</h2><a href="/archive/studio" className="rb-text-link">{t.archive}<Icon /></a></div><p className="rb-work-intro">{t.workText}</p><div className="rb-work-grid">{t.projects.map((p) => <a className={`rb-work-card rb-work-${p.id}`} key={p.id} href={`/case/${p.id}`}><CaseCover project={p} /><div className="rb-work-meta"><span>{p.tag}</span><span>{p.name}</span></div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div></section>;
 }
 
 function About({ t }) {
-  return <section className="rb-section rb-about" id="about"><div className="rb-about-photo"><img src="/rebrand/sergey-camera.jpg" alt={t.cameraAlt} loading="lazy" width="960" height="1280" /><span className="rb-handwritten">{t.aboutNote}</span></div><div className="rb-about-copy"><Label>{t.aboutLabel}</Label><h2>{t.aboutTitle}</h2><p className="rb-about-lead">{t.aboutLead}</p><p>{t.aboutText}</p><div className="rb-career"><span>X5 Tech</span><Icon name="arrow-right" /><span>{t === content.ru ? 'Ростелеком ИТ' : 'Rostelecom IT'}</span><Icon name="arrow-right" /><span>{t === content.ru ? 'Свои продукты' : 'Own products'}</span></div><a href="/resume" className="rb-text-link">{t.resume}<Icon /></a></div></section>;
+  return (
+    <section className="rb-section rb-about" id="about" aria-labelledby="about-title">
+      <div className="rb-about-photo">
+        <img src="/rebrand/sergey-camera.jpg" alt={t.cameraAlt} loading="lazy" width="960" height="1280" />
+      </div>
+      <div className="rb-about-copy">
+        <h2 id="about-title">{t.aboutTitle}</h2>
+        <p className="rb-about-lead">{t.aboutLead}</p>
+        {t.aboutText.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <a href="/resume" className="rb-text-link">{t.resume}<Icon name="arrow-right" /></a>
+      </div>
+    </section>
+  );
 }
 
 function CVSection({ t }) {
@@ -208,7 +247,7 @@ function IdeaLab({ t }) {
 }
 
 export function RebrandContact({ t }) {
-  return <section className="rb-contact" id="contact"><div className="rb-contact-top"><span className="rb-live-dot" /><Label>{t === content.ru ? 'ХОРОШИЕ ПРОЕКТЫ НАЧИНАЮТСЯ С РАЗГОВОРА' : 'GOOD PROJECTS START WITH A CONVERSATION'}</Label></div><div className="rb-contact-main"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><a className="rb-contact-arrow" href={messageLink(t === content.ru ? 'Привет, Серёга! Есть идея: ' : 'Hi Sergey! I have an idea: ')} target="_blank" rel="noreferrer" aria-label={t.contactCta}><Icon name="arrow-up-right" /></a></div><div className="rb-contact-bottom"><span>{t.contactHint}</span><a href={telegram} target="_blank" rel="noreferrer">Telegram <Icon /></a><a href="mailto:sergiys1997@gmail.com">{t.email}<Icon name="arrow-up-right" /></a></div></section>;
+  return <section className="rb-contact" id="contact"><div className="rb-contact-main"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><a className="rb-contact-arrow" href={messageLink(t === content.ru ? 'Привет, Сергей! Хочу обсудить сотрудничество.' : 'Hi Sergey! I’d like to discuss working together.')} target="_blank" rel="noreferrer" aria-label={t.contactCta}><Icon name="arrow-up-right" /></a></div><div className="rb-contact-bottom"><a href={telegram} target="_blank" rel="noreferrer">Telegram <Icon /></a><a href="mailto:sergiys1997@gmail.com">{t.email}<Icon name="arrow-up-right" /></a></div></section>;
 }
 
 export function RebrandFooter({ lang }) {
@@ -218,7 +257,41 @@ export function RebrandFooter({ lang }) {
 
 export default function RebrandHome({ lang }) {
   const t = content[lang];
-  return <main id="main-content" tabIndex={-1} className="rb-home"><div id="top" /><Hero t={t} /><Proof t={t} /><NowBuilding t={t} /><Process t={t} /><SelectedWork t={t} /><ProductStory t={t} /><About t={t} /><CVSection t={t} /><WaysToWork t={t} /><IdeaLab t={t} /><RebrandContact t={t} /></main>;
+  return <main id="main-content" tabIndex={-1} className="rb-home"><div id="top" /><Hero t={t} /><FeaturedProducts lang={lang} /><Proof t={t} /><SelectedWork t={t} /><Process t={t} /><NowBuilding t={t} /><About t={t} /><CVSection t={t} /><WaysToWork t={t} /><IdeaLab t={t} /><RebrandContact t={t} /></main>;
+}
+
+export function LingoSlideBooksCase({ lang }) {
+  const t = featuredProducts[lang];
+  return (
+    <main className="rb-case rb-books-case" id="main-content" tabIndex={-1}>
+      <a className="rb-text-link rb-back" href="/#now"><Icon name="arrow-left" />{t.back}</a>
+      <section className="rb-books-hero">
+        <div className="rb-books-hero-copy">
+          <h1 translate="no">LingoSlide Books</h1>
+          <p className="rb-featured-platform">{t.books}</p>
+          <p>{t.booksText}</p>
+          <div className="rb-actions">
+            <LinkButton href={booksApp} external>{t.read}</LinkButton>
+            <a className="rb-text-link" href={productSite}>{t.site}<Icon /></a>
+          </div>
+        </div>
+        <div className="rb-featured-art">
+          <img className="rb-featured-book" src="/rebrand/lingoslide-books-mitten.webp" alt="" width="720" height="1080" />
+          <img className="rb-featured-screen" src="/rebrand/lingoslide-books-library.png" alt={t.libraryAlt} width="430" height="932" fetchPriority="high" />
+        </div>
+      </section>
+      <section className="rb-books-walkthrough">
+        <div>
+          <h2>{t.caseTitle}</h2>
+          <p>{t.caseIntro}</p>
+          <ol>{t.steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
+          <a className="rb-text-link" href="/case/lingoslide">LingoSlide · Android<Icon name="arrow-right" /></a>
+        </div>
+        <figure><img src="/rebrand/lingoslide-books-vocabulary.png" alt={t.vocabularyAlt} width="1179" height="2556" loading="lazy" /><figcaption>{t.vocabularyAlt}</figcaption></figure>
+      </section>
+      <RebrandContact t={content[lang]} />
+    </main>
+  );
 }
 
 export function LingoSlideCase({ lang }) {

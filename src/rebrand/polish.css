@@ -428,6 +428,11 @@ html[data-theme="light"] .diagnostics-page .diagnostics-process-step::before {
 }
 
 /* 2026-10-07 desktop feedback pass */
+:root,
+html[data-theme="light"] {
+  --rb-muted: #62645d;
+}
+
 .rb-nav a {
   transition: color 180ms ease-out;
 }
@@ -461,7 +466,7 @@ html[data-theme="light"] .diagnostics-page .diagnostics-process-step::before {
 
 @media (hover: hover) and (pointer: fine) {
   .rb-nav a:hover {
-    color: var(--rb-accent);
+    color: #a93c22;
   }
 }
 
@@ -493,13 +498,339 @@ html[data-theme="light"] .diagnostics-page .diagnostics-process-step::before {
     line-height: 1.45;
   }
 
-  .rb-process .rb-multiline {
-    white-space: nowrap;
-  }
-
   .rb-process-grid p {
     max-width: none;
     font-size: 14px;
     line-height: 1.55;
+  }
+}
+
+.rb-featured-grid,
+.rb-books-hero,
+.rb-books-walkthrough {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 46px);
+}
+
+.rb-featured-project {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rb-line);
+  border-radius: 6px;
+  background: #fbfaf7;
+}
+
+.rb-featured-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 44px);
+  height: clamp(245px, 27vw, 375px);
+  padding: 20px 12px;
+  border-radius: 5px 5px 0 0;
+  background: #e7eef8;
+}
+
+.rb-featured-books .rb-featured-art,
+.rb-books-hero .rb-featured-art {
+  background: #ede7f0;
+}
+
+.rb-featured-art img {
+  display: block;
+  height: 100%;
+  width: auto;
+  min-width: 0;
+  max-width: 50%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px #28243d28);
+}
+
+.rb-featured-art img.rb-featured-book {
+  height: 76%;
+  border-radius: 4px;
+  align-self: center;
+}
+
+.rb-featured-books .rb-featured-screen,
+.rb-books-hero .rb-featured-screen {
+  border-radius: 12px;
+}
+
+.rb-featured-android .rb-featured-screen {
+  max-width: 100%;
+  filter: drop-shadow(0 10px 12px #20364e2e);
+}
+
+.rb-featured-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.rb-featured-copy h3 a,
+.rb-featured .rb-text-link,
+.rb-books-case .rb-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.rb-featured-copy h3 a:hover,
+.rb-featured-copy h3 a:focus-visible {
+  color: #a93c22;
+}
+
+.rb-featured-copy h3 {
+  font-size: clamp(25px, 3vw, 36px);
+}
+
+.rb-featured-copy p,
+.rb-books-hero-copy > p,
+.rb-books-walkthrough p,
+.rb-featured .rb-section-heading > p,
+.rb-now .rb-section-heading > p {
+  color: #5e6059;
+  font-size: 15px;
+}
+
+.rb-featured-copy p:not(.rb-featured-platform) {
+  margin: 12px 0 14px;
+  max-width: 43ch;
+}
+
+.rb-featured-copy .rb-text-link {
+  margin-top: auto;
+}
+
+.rb-featured-copy .rb-featured-platform,
+.rb-books-hero-copy .rb-featured-platform {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rb-featured-work {
+  margin-top: 15px;
+}
+
+.rb-home .rb-hero h1 {
+  font-size: clamp(49px, 6.8vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.rb-home .rb-hero-lead {
+  max-width: 36ch;
+}
+
+.rb-home .rb-hero-intro {
+  max-width: 46ch;
+  font-size: 15px;
+}
+
+.rb-home .rb-process .rb-section-heading {
+  align-items: flex-end;
+}
+
+.rb-process .rb-section-heading > p {
+  max-width: 38ch;
+  font-size: 15px;
+}
+
+.rb-home .rb-process-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px clamp(24px, 5vw, 68px);
+}
+
+.rb-home .rb-process-grid article {
+  padding: 20px 0 8px;
+}
+
+.rb-home .rb-process-grid h3 {
+  font-size: clamp(20px, 2.2vw, 28px);
+}
+
+.rb-home .rb-process-grid p,
+.rb-home .rb-about-copy > p:not(.rb-about-lead) {
+  max-width: 65ch;
+  color: var(--rb-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.rb-home .rb-process-grid .rb-text-link,
+.rb-home .rb-about-copy .rb-text-link {
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.rb-proof {
+  grid-template-columns: 1fr 1fr 1fr 1.35fr;
+}
+
+.rb-now .rb-project-notebook {
+  padding: 0;
+  border-top: 1px solid var(--rb-line);
+}
+
+.rb-now .rb-row-name strong,
+.rb-now .rb-row-detail p {
+  font-size: 15px;
+}
+
+.rb-now .rb-row-name small,
+.rb-proof > div > span {
+  font-size: 12px;
+  color: #5e6059;
+}
+
+.rb-now .rb-row-detail p {
+  color: #5e6059;
+  max-width: 63ch;
+}
+
+.rb-now .rb-project-row > button > .rb-status {
+  font-size: 11px !important;
+}
+
+.rb-books-hero {
+  align-items: center;
+  padding-bottom: clamp(32px, 6vw, 78px);
+  border-bottom: 1px solid var(--rb-line);
+}
+
+.rb-books-hero h1 {
+  font-size: clamp(42px, 6vw, 85px);
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.rb-books-hero-copy > p {
+  max-width: 43ch;
+  margin-top: 14px;
+}
+
+.rb-books-hero .rb-featured-art {
+  height: clamp(245px, 33vw, 410px);
+  border: 1px solid #e5dbe9;
+  border-radius: 6px;
+}
+
+.rb-books-walkthrough {
+  padding-top: clamp(32px, 6vw, 78px);
+  align-items: start;
+}
+
+.rb-books-walkthrough h2,
+.rb-books-walkthrough h3 {
+  text-wrap: balance;
+}
+
+.rb-books-walkthrough h3 {
+  margin: 0;
+}
+
+.rb-books-walkthrough ol {
+  display: grid;
+  gap: 20px;
+  padding-inline-start: 25px;
+  margin: 24px 0 14px;
+}
+
+.rb-books-walkthrough li::marker {
+  color: #a93c22;
+  font-weight: 700;
+}
+
+.rb-books-walkthrough p {
+  margin-top: 8px;
+}
+
+.rb-books-walkthrough figure {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 25px 16px 18px;
+  border-radius: 6px;
+  background: #ede7f0;
+}
+
+.rb-books-walkthrough img {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  border-radius: 12px;
+}
+
+.rb-books-walkthrough figcaption {
+  color: #5e6059;
+  text-align: center;
+  font-size: 13px;
+}
+
+.rb-process .rb-multiline,
+.rb-contact-main h2 {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+.rb-contact-main {
+  padding-top: 0;
+}
+
+@media (max-width: 850px) {
+  .rb-proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .rb-featured-grid,
+  .rb-books-hero,
+  .rb-books-walkthrough {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rb-now .rb-project-row > button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .rb-now .rb-project-row > button > .rb-status {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .rb-now .rb-project-row > button > .pi {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .rb-contact-main h2 {
+    font-size: clamp(35px, 10.3vw, 60px);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 600px) {
+  .rb-home .rb-hero h1 {
+    font-size: clamp(45px, 11.5vw, 68px);
+  }
+
+  .rb-home .rb-process .rb-section-heading {
+    display: block;
+  }
+
+  .rb-home .rb-process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }

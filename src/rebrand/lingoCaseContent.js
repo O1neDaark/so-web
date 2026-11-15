@@ -37,7 +37,7 @@ export const lingoCaseContent = {
     proofLabel: '06 / РЕЛИЗ', proofTitle: 'Проект прошёл путь до production.',
     proofText: 'Финальная версия прошла статический анализ, 240 Flutter-тестов, проверку миграций и runtime smoke на Android API 36. Сборки APK и Android App Bundle проверены отдельно. Версия 1.1.0 опубликована в Google Play и RuStore.',
     resultLabel: 'ИТОГ', resultTitle: 'Один человек может отвечать за продукт целиком.',
-    resultText: 'LingoSlide показал мой рабочий подход: разобраться в системе, принять продуктовые решения, спроектировать опыт и довести изменения до выпуска. AI расширил мои технические возможности, но направление, критерии и ответственность за результат оставались у меня.', galleryCaption: 'Актуальные экраны LingoSlide 1.1.0',
+    resultText: 'LingoSlide показал мой рабочий подход: разобраться в системе, принять продуктовые решения, спроектировать интерфейс и довести изменения до выпуска. ИИ помог с реализацией, а за направление, критерии приёмки и результат отвечал я.', galleryCaption: 'Экраны LingoSlide из версии 1.1.0',
   },
   en: {
     label: 'OWN PRODUCT / PRODUCT DESIGN + AI DELIVERY', title: 'LingoSlide. From idea to release.',
@@ -72,8 +72,8 @@ export const lingoCaseContent = {
     scaleText: 'The update evolved an existing app. Stable word IDs, the database schema, SRS, favourites, level progress and unfinished sessions had to remain intact. Switching language also had to preserve user state.',
     scaleFacts: [['1,369','Learning Path nodes'],['43','grammar lessons'],['52,704','localized target values'],['64','production bundles']],
     proofLabel: '06 / RELEASE', proofTitle: 'The project reached production.',
-    proofText: 'The final release passed static analysis, 240 Flutter tests, migration checks and an Android API 36 runtime smoke test. APK and Android App Bundle builds were verified separately. Version 1.1.0 is published for Google Play and RuStore.',
+    proofText: 'Version 1.1.0 passed static analysis, 240 Flutter tests, migration checks and a smoke test on Android API 36. I verified the APK and Android App Bundle separately before publishing the release on Google Play and RuStore.',
     resultLabel: 'OUTCOME', resultTitle: 'One person can own the whole product.',
-    resultText: 'LingoSlide demonstrates how I work: understand the system, make product decisions, design the experience and take changes through release. AI expanded my technical reach, while direction, acceptance criteria and responsibility stayed with me.', galleryCaption: 'Current LingoSlide 1.1.0 screens',
+    resultText: 'LingoSlide shows how I work: understand the system, make product decisions, design the interface and take changes through release. AI helped with implementation. I set the direction and acceptance criteria and took responsibility for the result.', galleryCaption: 'LingoSlide screens from version 1.1.0',
   },
 };
