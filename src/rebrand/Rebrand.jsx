@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { content, telegram, channel, store, messageLink } from './content';
 import { lingoCaseContent, productSite } from './lingoCaseContent';
-import { booksApp, booksPath, featuredProducts } from './featuredProducts';
+import { booksApp, booksName, booksPath, featuredProducts, googlePlay } from './featuredProducts';
 import igms from '../assets/igms-cover.png';
 import diagnostics from '../assets/diagnostics-cover.png';
 
@@ -121,24 +121,34 @@ function Status({ item, t }) {
 function FeaturedProducts({ lang }) {
   const t = featuredProducts[lang];
   const products = [
-    { id: 'android', name: 'LingoSlide', platform: t.android, text: t.androidText, href: '/case/lingoslide', action: t.download, external: store, image: 'lingoslide-device-home.webp', width: 1122, height: 1402 },
-    { id: 'books', name: 'LingoSlide Books', platform: t.books, text: t.booksText, href: booksPath, action: t.read, external: booksApp, image: 'lingoslide-books-library.png', width: 430, height: 932 },
+    { id: 'books', name: booksName, caption: t.reading, platform: t.books, text: t.booksText, href: booksPath, action: t.read, external: booksApp, image: 'lingoslide-catalog.webp', width: 589, height: 1278 },
+    { id: 'android', name: 'LingoSlide · Android', caption: t.practice, platform: t.android, text: t.androidText, href: '/case/lingoslide', action: t.download, external: store, image: 'lingoslide-device-home.webp', width: 1122, height: 1402 },
+    { id: 'web', name: t.webCover, caption: 'LingoSlide', text: t.webText, href: productSite, image: 'lingoslide-landing.webp', width: 1120, height: 700 },
   ];
   return (
     <section className="rb-section rb-featured" id="now" aria-labelledby="featured-title">
       <div className="rb-section-heading"><h2 id="featured-title">{t.heading}</h2><p>{t.intro}</p></div>
+      <a className="rb-flagship rb-portfolio-cover" href={booksPath}>
+        <div>
+          <strong translate="no">LingoSlide</strong>
+          <p>{t.coverTitle}</p>
+          <span>{t.coverPlatforms}</span>
+        </div>
+        <img src="/rebrand/lingoslide-catalog.webp" alt={t.libraryAlt} width="589" height="1278" />
+        <Icon name="arrow-right" />
+      </a>
       <div className="rb-featured-grid">
         {products.map((product) => (
           <article className={`rb-featured-project rb-featured-${product.id}`} key={product.href}>
-            <div className="rb-featured-art">
-              {product.id === 'books' && <img className="rb-featured-book" src="/rebrand/lingoslide-books-mitten.webp" alt="" width="720" height="1080" loading="lazy" />}
-              <img className="rb-featured-screen" src={`/rebrand/${product.image}`} alt="" width={product.width} height={product.height} loading="lazy" />
+            <div className="rb-product-art rb-portfolio-cover" aria-hidden="true">
+              <span>{product.caption}</span>
+              <img src={`/rebrand/${product.image}`} alt="" width={product.width} height={product.height} loading="lazy" />
             </div>
             <div className="rb-featured-copy">
-              <h3><a href={product.href} translate="no">{product.name}<Icon name="arrow-right" /></a></h3>
-              <p className="rb-featured-platform">{product.platform}</p>
+              <h3><a href={product.href}>{product.name}<Icon name={product.id === 'web' ? 'arrow-up-right' : 'arrow-right'} /></a></h3>
+              {product.platform && <p className="rb-featured-platform">{product.platform}</p>}
               <p>{product.text}</p>
-              <a className="rb-text-link" href={product.external}>{product.action}<Icon /></a>
+              {product.external && <a className="rb-text-link" href={product.external}>{product.action}<Icon /></a>}
             </div>
           </article>
         ))}
@@ -267,7 +277,7 @@ export function LingoSlideBooksCase({ lang }) {
       <a className="rb-text-link rb-back" href="/#now"><Icon name="arrow-left" />{t.back}</a>
       <section className="rb-books-hero">
         <div className="rb-books-hero-copy">
-          <h1 translate="no">LingoSlide Books</h1>
+          <h1 translate="no">{booksName}</h1>
           <p className="rb-featured-platform">{t.books}</p>
           <p>{t.booksText}</p>
           <div className="rb-actions">
@@ -277,7 +287,7 @@ export function LingoSlideBooksCase({ lang }) {
         </div>
         <div className="rb-featured-art">
           <img className="rb-featured-book" src="/rebrand/lingoslide-books-mitten.webp" alt="" width="720" height="1080" />
-          <img className="rb-featured-screen" src="/rebrand/lingoslide-books-library.png" alt={t.libraryAlt} width="430" height="932" fetchPriority="high" />
+          <img className="rb-featured-screen" src="/rebrand/lingoslide-catalog.webp" alt={t.libraryAlt} width="589" height="1278" fetchPriority="high" />
         </div>
       </section>
       <section className="rb-books-walkthrough">
@@ -287,7 +297,7 @@ export function LingoSlideBooksCase({ lang }) {
           <ol>{t.steps.map(([title, description]) => <li key={title}><h3>{title}</h3><p>{description}</p></li>)}</ol>
           <a className="rb-text-link" href="/case/lingoslide">LingoSlide · Android<Icon name="arrow-right" /></a>
         </div>
-        <figure><img src="/rebrand/lingoslide-books-vocabulary.png" alt={t.vocabularyAlt} width="1179" height="2556" loading="lazy" /><figcaption>{t.vocabularyAlt}</figcaption></figure>
+        <figure><img src="/rebrand/lingoslide-reader.jpg" alt={t.readerAlt} width="540" height="1170" loading="lazy" /><figcaption>{t.readerAlt}</figcaption></figure>
       </section>
       <RebrandContact t={content[lang]} />
     </main>
@@ -300,7 +310,7 @@ export function LingoSlideCase({ lang }) {
   return <main className="rb-case rb-lingo-case" id="main-content" tabIndex={-1}>
     <div id="top" /><a className="rb-text-link rb-back" href="/#now"><Icon name="arrow-left" />{t.back}</a>
     <section className="rb-lingo-hero">
-      <div className="rb-lingo-hero-copy"><Label>{c.label}</Label><h1>{c.title}</h1><p>{c.lead}</p><div className="rb-actions"><LinkButton href={productSite} external>{c.site}</LinkButton><a className="rb-text-link" href={store} target="_blank" rel="noreferrer">{c.store}<Icon /></a></div><span className="rb-lingo-release"><span className="rb-live-dot" />{c.status}</span></div>
+      <div className="rb-lingo-hero-copy"><Label>{c.label}</Label><h1>{c.title}</h1><p>{featuredProducts[lang].android}</p><p>{c.lead}</p><div className="rb-actions"><LinkButton href={productSite} external>{c.site}</LinkButton><a className="rb-text-link" href={store} target="_blank" rel="noreferrer">{c.store}<Icon /></a><a className="rb-text-link" href={googlePlay} target="_blank" rel="noreferrer">Google Play<Icon /></a></div><span className="rb-lingo-release"><span className="rb-live-dot" />{c.status}</span></div>
       <div className="rb-lingo-hero-art"><img className="rb-lingo-cover" src="/rebrand/lingoslide-device-home.webp" alt={t.imageAlt} width="1122" height="1402" fetchPriority="high" /></div>
     </section>
     <section className="rb-lingo-facts" aria-label={c.status}>{c.facts.map(([value, label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}</section>

@@ -9,8 +9,30 @@ import "./rebrand/polish.css";
 
 inject({ mode: "auto" });
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+async function getInitialLanguage() {
+  try {
+    const saved = localStorage.getItem("sergey-language");
+    if (saved === "ru" || saved === "en") return saved;
+  } catch {
+    // Country detection is still available when storage is disabled.
+  }
+
+  try {
+    const response = await fetch("/api/language", { signal: AbortSignal.timeout(950) });
+    if (response.ok) {
+      const { language } = await response.json();
+      if (language === "ru") return "ru";
+    }
+  } catch {
+    // Static previews and network failures use English.
+  }
+  return "en";
+}
+
+getInitialLanguage().then((initialLanguage) => {
+  createRoot(document.getElementById("root")).render(
+    <React.StrictMode>
+      <App initialLanguage={initialLanguage} />
+    </React.StrictMode>,
+  );
+});

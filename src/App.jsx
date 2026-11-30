@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RebrandHome, { RebrandHeader, RebrandFooter, LingoSlideCase, LingoSlideBooksCase, RebrandContact } from "./rebrand/Rebrand";
-import { booksPath, featuredProducts } from "./rebrand/featuredProducts";
+import { booksName, booksPath, featuredProducts } from "./rebrand/featuredProducts";
 import { content as rebrandContent } from "./rebrand/content";
 import ArchivePage from "./ArchivePage";
 import { getArchivePage, archiveNavigation } from "./archiveData";
@@ -1594,8 +1594,12 @@ function hashTarget(hash) {
   }
 }
 
-function App() {
-  const [lang, setLang] = useState(() => { try { return localStorage.getItem("sergey-language") === "en" ? "en" : "ru"; } catch { return "ru"; } });
+function App({ initialLanguage }) {
+  const [lang, setLanguage] = useState(initialLanguage);
+  const setLang = (language) => {
+    setLanguage(language);
+    try { localStorage.setItem("sergey-language", language); } catch { /* The current page still switches. */ }
+  };
   const [path, setPath] = useState(() => window.location.pathname);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
@@ -1623,7 +1627,7 @@ function App() {
     if (isNotFound) return { title: lang === "ru" ? "Страница не найдена" : "Page not found", description: lang === "ru" ? "Перейдите к актуальным проектам Сергея Остаева." : "Explore Sergey Ostaev’s current projects." };
     if (isHomePage) return { title: homeTitle, description: rebrandContent[lang].lead + " " + rebrandContent[lang].intro };
     if (isLingoPage) return { title: "LingoSlide", description: rebrandContent[lang].caseLead };
-    if (isBooksPage) return { title: "LingoSlide Books", description: featuredProducts[lang].booksText };
+    if (isBooksPage) return { title: booksName, description: featuredProducts[lang].booksText };
     if (isResumePage) return { title: `${resumeContent[lang].title} — ${t.resumeButton}`, description: resumeContent[lang].summary };
     if (isIgmsCasePage) return { title: igmsCase[lang].title, description: igmsCase[lang].subtitle };
     if (isEnterpriseCasePage) return { title: enterpriseCase[lang].title, description: enterpriseCase[lang].subtitle };
@@ -1645,7 +1649,6 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    try { localStorage.setItem("sergey-language", lang); } catch { /* Session language remains available. */ }
   }, [lang]);
 
   useEffect(() => {

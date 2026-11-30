@@ -22,7 +22,7 @@ export const content = {
       { title: 'Разбираю реальный процесс', text: 'Начинаю с того, как люди работают сегодня: кто принимает решения, где возникают сбои и какие исключения нельзя потерять. Так разложил сложный процесс на роли, смены и статусы.', example: 'Кейс Enterprise Automation', href: '/case/enterprise' },
       { title: 'Делаю следующий шаг понятным', text: 'В LingoSlide на главном экране видно, что делать дальше: продолжить урок или повторить слова. Сначала проверяю этот сценарий, потом берусь за остальные экраны.', example: 'Кейс LingoSlide', href: '/case/lingoslide' },
       { title: 'Использую ИИ и проверяю результат', text: 'ИИ помогает мне быстрее собирать и проверять прототипы. Решения и критерии проверки задаю сам. Когда ИИ отвечает пользователю, как в RAG Platform, показываю источники, чтобы ответ можно было проверить.', example: 'Кейс RAG Platform', href: '/case/rag' },
-      { title: 'Готовлю выпуск и проверяю продукт', text: 'Перед релизом прохожу ключевые сценарии в работающем продукте. В LingoSlide Books проверяю, что читатель может закрыть книгу, вернуться к ней и найти сохранённые слова.', example: 'Кейс LingoSlide Books', href: '/case/lingoslide-books' },
+      { title: 'Готовлю выпуск и проверяю продукт', text: 'Перед релизом прохожу ключевые сценарии в работающем продукте. В LingoSlide Mini App проверяю, что читатель может закрыть книгу, вернуться к ней и найти сохранённые слова.', example: 'Кейс LingoSlide Mini App', href: '/case/lingoslide-books' },
     ],
     workTitle:'Избранные кейсы', workText:'Корпоративные системы, продуктовые концепции и промышленная диагностика', archive:'Дизайн-архив',
     projects:[
@@ -35,7 +35,7 @@ export const content = {
     aboutTitle:'Обо мне', aboutLead:'Я пришёл к созданию продуктов через поддержку, внутренние сервисы и автоматизацию.',
     aboutText:[
       'В «Честном знаке» разбирал обращения и ошибки продукта. В X5 Tech работал с внутренними сервисами и помогал техническим командам понять, где у пользователей возникали проблемы.',
-      'В Ростелеком ИТ проектировал системы автоматизации и корпоративные продукты с ИИ, координировал команду из пяти специалистов. В LingoSlide и LingoSlide Books прошёл путь от идеи и учебных сценариев до выпуска приложений.',
+      'В Ростелеком ИТ проектировал системы автоматизации и корпоративные продукты с ИИ, координировал команду из пяти специалистов. В LingoSlide и LingoSlide Mini App прошёл путь от идеи и учебных сценариев до выпуска приложений.',
     ], resume:'Посмотреть резюме', cameraAlt:'Сергей Остаев с камерой',
     cvLabel:'05 / РЕЗЮМЕ',cvTitle:'Опыт — в одном файле.',cvText:'Две актуальные версии резюме. Выберите удобный язык и скачайте PDF.',cvRu:'Резюме на русском',cvEn:'CV in English',cvPages:'страницы',cvMore:'Посмотреть опыт на сайте',
     waysLabel:'06 / СДЕЛАЕМ ВМЕСТЕ', waysTitle:'Можно начать\nс одной мысли.', waysText:'Необязательно иметь готовое ТЗ. Расскажи, что хочется изменить, — найдём первый практический шаг.',
@@ -69,7 +69,7 @@ export const content = {
       { title:'Understand how the work happens', text:'I start with how people work today: who makes decisions, where things break and which exceptions matter. That’s how I mapped a complex process into roles, shifts and statuses.', example:'Enterprise Automation case study', href:'/case/enterprise' },
       { title:'Make the next step clear', text:'The LingoSlide home screen shows learners whether to continue a lesson or review words. I check that core workflow before expanding to the other screens.', example:'LingoSlide case study', href:'/case/lingoslide' },
       { title:'Use AI and verify the result', text:'AI helps me prototype and test ideas faster. I make the decisions and set the acceptance criteria. When AI answers a user, as in RAG Platform, I show the sources so people can check the answer.', example:'RAG Platform case study', href:'/case/rag' },
-      { title:'Prepare and check the release', text:'Before shipping, I run through key workflows in the working product. In LingoSlide Books, I check that readers can close a book, pick it up again and find their saved words.', example:'LingoSlide Books case study', href:'/case/lingoslide-books' },
+      { title:'Prepare and check the release', text:'Before shipping, I run through key workflows in the working product. In LingoSlide Mini App, I check that readers can close a book, pick it up again and find their saved words.', example:'LingoSlide Mini App case study', href:'/case/lingoslide-books' },
     ],
     workTitle:'Selected work',workText:'Enterprise systems, product concepts and industrial diagnostics',archive:'Design archive',
     projects:[
@@ -82,7 +82,7 @@ export const content = {
     aboutTitle:'About me',aboutLead:'I came to product work through support, internal tools and automation.',
     aboutText:[
       'At Chestny Znak, I investigated user reports and product bugs. At X5 Tech, I worked on internal tools and helped engineering teams see where users were getting stuck.',
-      'At Rostelecom IT, I designed automation systems and enterprise AI products and coordinated a team of five specialists. With LingoSlide and LingoSlide Books, I took the idea and learning flows all the way to release.',
+      'At Rostelecom IT, I designed automation systems and enterprise AI products and coordinated a team of five specialists. With LingoSlide and LingoSlide Mini App, I took the idea and learning flows all the way to release.',
     ],resume:'View my CV',cameraAlt:'Sergey Ostaev holding a camera',
     cvLabel:'05 / CV',cvTitle:'The experience, in one file.',cvText:'Two current versions of my CV. Choose your language and download the PDF.',cvRu:'Резюме на русском',cvEn:'CV in English',cvPages:'pages',cvMore:'Explore my experience online',
     waysLabel:'06 / WORK TOGETHER',waysTitle:'One thought\nis a good start.',waysText:'You don’t need a finished brief. Tell me what you want to change, and we’ll find a practical first step.',ways:[['Idea review','An idea without a clear direction? We’ll explore the problem, constraints and what to test first.','A clear next step','comments'],['Product Sprint','See how your idea could work. We’ll build the core scenario and a prototype to test.','From problem to prototype','bolt'],['Mentoring','A project, a portfolio or the ambition to launch something. I’ll help identify opportunities and make a plan.','Feedback and progress','users'],['Partnership','Looking for someone to get involved across the product? Let’s discuss roles, value and working together.','Something we build together','compass']],
