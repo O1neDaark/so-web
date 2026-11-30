@@ -1598,7 +1598,7 @@ function App({ initialLanguage }) {
   const [lang, setLanguage] = useState(initialLanguage);
   const setLang = (language) => {
     setLanguage(language);
-    try { localStorage.setItem("sergey-language", language); } catch { /* The current page still switches. */ }
+    try { localStorage.setItem("sergey-language-choice", language); } catch { /* The current page still switches. */ }
   };
   const [path, setPath] = useState(() => window.location.pathname);
   const [isResumeOpen, setIsResumeOpen] = useState(false);

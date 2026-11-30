@@ -11,7 +11,8 @@ inject({ mode: "auto" });
 
 async function getInitialLanguage() {
   try {
-    const saved = localStorage.getItem("sergey-language");
+    // Earlier releases stored automatic defaults under "sergey-language".
+    const saved = localStorage.getItem("sergey-language-choice");
     if (saved === "ru" || saved === "en") return saved;
   } catch {
     // Country detection is still available when storage is disabled.
