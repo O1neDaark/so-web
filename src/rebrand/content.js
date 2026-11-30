@@ -26,8 +26,8 @@ export const content = {
     ],
     workTitle:'Избранные кейсы', workText:'Корпоративные системы, продуктовые концепции и промышленная диагностика', archive:'Дизайн-архив',
     projects:[
-      {id:'enterprise',tag:'BIG TECH / TELECOM · NDA / LEADERSHIP',ndaLabel:'АНОНИМИЗИРОВАНО ПОД NDA',title:'Из сложного процесса — в понятную систему.',name:'Enterprise Automation',desc:'Роли, сценарии и автоматизация внутренних процессов. От разбора задачи до работы с командой внедрения.'},
-      {id:'rag',tag:'BIG TECH / TELECOM · NDA / AI / KNOWLEDGE',ndaLabel:'АНОНИМИЗИРОВАНО ПОД NDA',title:'Знания компании, с которыми можно говорить.',name:'RAG Platform',desc:'Поиск по базе знаний компании: ответы на вопросы со ссылками на источники.'},
+      {id:'enterprise',tag:'BIG TECH / TELECOM · NDA / LEADERSHIP',title:'Автоматизация планирования смен',name:'Enterprise Automation',desc:'Роли, сценарии и автоматизация внутренних процессов. От разбора задачи до работы с командой внедрения.'},
+      {id:'rag',tag:'BIG TECH / TELECOM · NDA / AI / KNOWLEDGE',title:'Поиск по внутренним документам с ИИ',name:'RAG Platform',desc:'Поиск по базе знаний компании: ответы на вопросы со ссылками на источники.'},
       {id:'igms',tag:'PRODUCT / CONCEPT',title:'Весь контекст. Один диалог.',name:'iGMS',desc:'Концепция единого рабочего окна для управления недвижимостью: переписка, бронирования и подсказки от ИИ.'},
       {id:'diagnostics',tag:'INDUSTRIAL AI / IT CAMP 2025',title:'Разобраться в сложном. Успеть собрать.',name:'AI Diagnostics',desc:'Продуктовое решение для промышленной диагностики на IT Camp в Сириусе.'}
     ],
@@ -73,8 +73,8 @@ export const content = {
     ],
     workTitle:'Selected work',workText:'Enterprise systems, product concepts and industrial diagnostics',archive:'Design archive',
     projects:[
-      {id:'enterprise',tag:'BIG TECH / TELECOM · NDA / LEADERSHIP',ndaLabel:'ANONYMIZED UNDER NDA',title:'Complex processes. Clear systems.',name:'Enterprise Automation',desc:'Roles, scenarios and internal automation. From understanding the problem to collaborating with the delivery team.'},
-      {id:'rag',tag:'BIG TECH / TELECOM · NDA / AI / KNOWLEDGE',ndaLabel:'ANONYMIZED UNDER NDA',title:'Company knowledge you can talk to.',name:'RAG Platform',desc:'Enterprise knowledge search that answers questions and links to its sources.'},
+      {id:'enterprise',tag:'BIG TECH / TELECOM · NDA / LEADERSHIP',title:'Automating shift planning',name:'Enterprise Automation',desc:'Roles, scenarios and internal automation. From understanding the problem to collaborating with the delivery team.'},
+      {id:'rag',tag:'BIG TECH / TELECOM · NDA / AI / KNOWLEDGE',title:'AI search for internal documents',name:'RAG Platform',desc:'Enterprise knowledge search that answers questions and links to its sources.'},
       {id:'igms',tag:'PRODUCT / CONCEPT',title:'Every detail. One conversation.',name:'iGMS',desc:'A unified inbox concept for property management. Messages, bookings and AI assistance.'},
       {id:'diagnostics',tag:'INDUSTRIAL AI / IT CAMP 2025',title:'Understand complexity. Build quickly.',name:'AI Diagnostics',desc:'An industrial diagnostics product solution developed at IT Camp in Sirius.'}
     ],

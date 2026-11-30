@@ -2,12 +2,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import { content, telegram, channel, store, messageLink } from './content';
 import { lingoCaseContent, productSite } from './lingoCaseContent';
 import { booksApp, booksName, booksPath, featuredProducts, googlePlay } from './featuredProducts';
+import NdaCover from './NdaCover';
 import igms from '../assets/igms-cover.png';
 import diagnostics from '../assets/diagnostics-cover.png';
 
 const covers = {
-  enterprise: '/rebrand/enterprise-nda-interface.png',
-  rag: '/rebrand/rag-nda-interface.png',
   igms,
   diagnostics,
 };
@@ -210,22 +209,24 @@ function Process({ t }) {
   );
 }
 
-const coverNumbers = { enterprise: '01', rag: '02', igms: '03', diagnostics: '04' };
+const coverNumbers = { igms: '03', diagnostics: '04' };
 
-function CaseCover({ project }) {
+function CaseCover({ project, lang }) {
+  if (project.id === 'enterprise' || project.id === 'rag') {
+    return <NdaCover id={project.id} lang={lang} />;
+  }
   return (
     <div className="rb-work-image">
       <div className="rb-cover-heading"><span>{coverNumbers[project.id]}</span><strong>{project.name}</strong><span>↗</span></div>
       <div className="rb-cover-media">
         <img src={covers[project.id]} alt={project.name} loading="lazy" width="1200" height="800" />
-        {project.ndaLabel && <span className="rb-nda-badge">BIG TECH / TELECOM · {project.ndaLabel}</span>}
       </div>
     </div>
   );
 }
 
-function SelectedWork({ t }) {
-  return <section className="rb-section rb-work" id="cases"><div className="rb-section-heading"><h2>{t.workTitle}</h2><a href="/archive/studio" className="rb-text-link">{t.archive}<Icon /></a></div><p className="rb-work-intro">{t.workText}</p><div className="rb-work-grid">{t.projects.map((p) => <a className={`rb-work-card rb-work-${p.id}`} key={p.id} href={`/case/${p.id}`}><CaseCover project={p} /><div className="rb-work-meta"><span>{p.tag}</span><span>{p.name}</span></div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div></section>;
+function SelectedWork({ t, lang }) {
+  return <section className="rb-section rb-work" id="cases"><div className="rb-section-heading"><h2>{t.workTitle}</h2><a href="/archive/studio" className="rb-text-link">{t.archive}<Icon /></a></div><p className="rb-work-intro">{t.workText}</p><div className="rb-work-grid">{t.projects.map((p) => <a className={`rb-work-card rb-work-${p.id}`} key={p.id} href={`/case/${p.id}`}><CaseCover project={p} lang={lang} /><div className="rb-work-meta"><span>{p.tag}</span><span>{p.name}</span></div><h3>{p.title}</h3><p>{p.desc}</p></a>)}</div></section>;
 }
 
 function About({ t }) {
@@ -267,7 +268,7 @@ export function RebrandFooter({ lang }) {
 
 export default function RebrandHome({ lang }) {
   const t = content[lang];
-  return <main id="main-content" tabIndex={-1} className="rb-home"><div id="top" /><Hero t={t} /><FeaturedProducts lang={lang} /><Proof t={t} /><SelectedWork t={t} /><Process t={t} /><NowBuilding t={t} /><About t={t} /><CVSection t={t} /><WaysToWork t={t} /><IdeaLab t={t} /><RebrandContact t={t} /></main>;
+  return <main id="main-content" tabIndex={-1} className="rb-home"><div id="top" /><Hero t={t} /><FeaturedProducts lang={lang} /><Proof t={t} /><SelectedWork t={t} lang={lang} /><Process t={t} /><NowBuilding t={t} /><About t={t} /><CVSection t={t} /><WaysToWork t={t} /><IdeaLab t={t} /><RebrandContact t={t} /></main>;
 }
 
 export function LingoSlideBooksCase({ lang }) {

@@ -1,0 +1,93 @@
+.rb-nda-cover {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 14px;
+  min-width: 0;
+  min-height: 248px;
+  margin: 0;
+  padding: clamp(16px, 3vw, 38px);
+  border-radius: 16px;
+  background: #16243a;
+  color: #f5f8fe;
+  font-family: inherit;
+  line-height: 1.35;
+}
+
+.rb-nda-cover figcaption {
+  color: #c7d5eb;
+  font-size: 12px;
+}
+
+.rb-nda-schedule {
+  align-self: center;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: clamp(12px, 1.4vw, 16px);
+}
+
+.rb-nda-schedule caption, .rb-nda-answer strong {
+  padding-bottom: 13px;
+  text-align: left;
+  font-size: clamp(21px, 2.6vw, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.rb-nda-schedule th, .rb-nda-schedule td {
+  padding: 6px 2px;
+  border-bottom: 1px solid #53647c;
+}
+
+.rb-nda-schedule th:first-child {
+  width: 22%;
+  text-align: left;
+}
+
+.rb-nda-schedule td span {
+  display: block;
+  padding: 5px 1px;
+  border-radius: 4px;
+  background: #2e4059;
+}
+
+.rb-nda-schedule td .shift-day {
+  background: #c3e4ff;
+  color: #183651;
+}
+
+.rb-nda-schedule td .shift-evening {
+  background: #d7d4ff;
+  color: #322667;
+}
+
+.rb-nda-answer {
+  align-self: center;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.rb-nda-answer strong { padding: 0; }
+
+.rb-nda-answer p {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #f2f6fd;
+  color: #182a43;
+  font-size: clamp(14px, 1.6vw, 18px);
+}
+
+.rb-nda-answer span {
+  color: #d0e3ff;
+  font-size: clamp(12px, 1.35vw, 15px);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .rb-nda-cover { min-height: 290px; }
+}
