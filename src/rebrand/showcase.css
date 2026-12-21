@@ -32,7 +32,7 @@
 .pf-areas .pf-area-own{background:#e5edf9;padding:6px}
 .pf-areas .pf-area-community{object-fit:cover}
 .pf h3{margin-top:16px;font-size:clamp(21px,1.95vw,27px);line-height:1.25;letter-spacing:-.035em;font-weight:700}
-.pf h3::after{content:"↗";font-size:20px;font-weight:500}
+.pf h3::after{content:"→";font-size:20px;font-weight:500}
 .pf h3+p{margin-top:8px;font-size:17px}
 .pf-index{border-block:1px solid #20211f40;margin:52px 0 0;padding:26px 0;font-size:clamp(24px,3vw,38px);letter-spacing:-.04em}
 .pf-gallery{max-width:1328px;margin:42px auto;padding:0 40px}
@@ -51,7 +51,7 @@
 .pf-framed img{width:82%;height:77%;transform:rotate(-5deg);filter:drop-shadow(0 10px 9px #20211f35)}
 @media(prefers-reduced-motion:no-preference){
  .pf-cover img{transition:scale .25s ease}
- .pf-grid a:hover img{scale:1.025}
+ .pf-card a:hover img{scale:1.025}
 }
 html:has(.pf-detail[open]){overflow:hidden}
 .pf-detail{position:fixed;inset:0;margin:auto;background:#f8f7f3;border:0;border-radius:20px;width:min(850px,93vw);max-height:90dvh;padding:0;color:inherit;overscroll-behavior:contain}
@@ -101,3 +101,26 @@ html:has(.pf-detail[open]){overflow:hidden}
 .cv-files>div {display:flex;gap:10px;flex-wrap:wrap}
 .cv-files a {display:flex;gap:8px;align-items:center;padding:11px 14px;border-radius:30px;background:#fff;color:#20211f;text-decoration:none;font-size:15px}
 .cv-files a:hover {background:#ffe3d7}
+
+.pf-category {display:none}
+.pf-card>a:first-child {display:block}
+.pf-card .pf-live {display:inline-flex;align-items:center;min-height:44px;color:#a93215;font-size:15px}
+.pf-card .pf-live:hover {text-decoration:underline;text-underline-offset:4px}
+.pf-card h3 {overflow-wrap:anywhere}
+.pf button[aria-pressed=true]:hover {color:white}
+.pf-detail .pf-close {z-index:1}
+@media(max-width:760px){
+  .pf-gallery h1 {margin:16px 0 20px}
+  .pf-modes {margin-bottom:12px}
+  .pf-filters {display:none}
+  .pf-gallery .pf-category {display:block;width:100%;border:1px solid #20211f42;padding:0 12px;border-radius:10px;font-size:16px}
+  .pf-tools {margin:6px 0 16px;padding:0;border:0;display:grid;grid-template-columns:1fr auto;gap:4px 8px}
+  .pf-tools select {max-width:100%;min-width:0}
+  .pf-tools strong {grid-row:2;font-size:14px}
+  .pf-tools button {padding:6px 10px;justify-self:end}
+  .pf-photo img {object-position:center 36%}
+}
+
+.pf-card {display:flex;flex-direction:column;align-items:flex-start}
+.pf-card>a:first-child {width:100%}
+.pf-card .pf-live {margin-top:auto}

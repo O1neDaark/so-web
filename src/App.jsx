@@ -1734,14 +1734,16 @@ function App({ initialLanguage }) {
 
       const routeChanged = url.pathname !== window.location.pathname;
       event.preventDefault();
-      if (history.state?.fromGallery && ["/#cases","/#now"].includes(url.pathname+url.hash)) {
-        history.back();
+      if (history.state?.fromGallery && anchor.hasAttribute("data-gallery-back")) {
+        history.go(history.state.fromGallery === 2 ? -2 : -1);
         return;
       }
       const gallery = location.pathname.startsWith("/projects");
       const detail = !routeChanged && gallery && url.searchParams.has("project");
       history.replaceState({...history.state, scrollY:window.scrollY}, "");
-      history.pushState({detail, fromGallery:gallery && url.pathname.startsWith("/case/")}, "", url.href);
+      const fromGallery = gallery && url.pathname.startsWith("/case/")
+        ? (history.state?.detail ? 2 : 1) : 0;
+      history.pushState({detail, fromGallery}, "", url.href);
       setSearch(url.search);
       if (detail) return;
       setPath(url.pathname);
@@ -2164,7 +2166,7 @@ function IgmsCasePage({ data }) {
   return (
     <main id="main-content" tabIndex={-1} className="case-page igms-page">
       <section className="case-page-hero" data-reveal>
-        <a className="resume-back" href="/#cases">
+        <a className="resume-back" href="/projects" data-gallery-back>
           {data.back}
         </a>
         <div className="case-page-kicker">
@@ -2247,7 +2249,7 @@ function EnterpriseCasePage({ data }) {
   return (
     <main id="main-content" tabIndex={-1} className="case-page enterprise-page">
       <section className="case-page-hero enterprise-hero" data-reveal>
-        <a className="resume-back" href="/#cases">
+        <a className="resume-back" href="/projects" data-gallery-back>
           {data.back}
         </a>
         <div className="case-page-kicker">
@@ -2356,7 +2358,7 @@ function DiagnosticsCasePage({ data }) {
   return (
     <main id="main-content" tabIndex={-1} className="case-page diagnostics-page">
       <section className="case-page-hero diagnostics-hero" data-reveal>
-        <a className="resume-back" href="/#cases">
+        <a className="resume-back" href="/projects" data-gallery-back>
           {data.back}
         </a>
         <div className="case-page-kicker">
@@ -2489,7 +2491,7 @@ function RagCasePage({ data }) {
   return (
     <main id="main-content" tabIndex={-1} className="case-page rag-page">
       <section className="case-page-hero rag-hero" data-reveal>
-        <a className="resume-back" href="/#cases">
+        <a className="resume-back" href="/projects" data-gallery-back>
           {data.back}
         </a>
         <div className="case-page-kicker">
@@ -2621,7 +2623,7 @@ function SocialCasePage({ data }) {
   return (
     <main id="main-content" tabIndex={-1} className="case-page social-page">
       <section className="case-page-hero social-hero" data-reveal>
-        <a className="resume-back" href="/#cases">
+        <a className="resume-back" href="/projects" data-gallery-back>
           {data.back}
         </a>
         <div className="case-page-kicker">
@@ -3182,7 +3184,7 @@ function Contact({ t }) {
 function CaseFooterCta({ t }) {
   return (
     <section className="case-footer-cta" data-reveal>
-      <a className="case-footer-back" href="/#cases">
+      <a className="case-footer-back" href="/projects" data-gallery-back>
         <PrimeIcon name="pi-arrow-left" />
         {t.caseBack}
       </a>

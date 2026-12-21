@@ -9,7 +9,7 @@ export function NextProject({current,lang}) {
   const next = current === 'lingoslide' ? 'lingoslide-books' : caseStories[current]?.next || 'enterprise';
   const name = next === 'lingoslide-books' ? 'LingoSlide' : caseStories[next]?.name || 'LingoSlide Word';
   return <nav className="rb-next-project" aria-label={w.next}>
-    <a href="/#now" className="rb-text-link"><Icon name="arrow-left"/>{w.all}</a>
+    <a href="/projects" data-gallery-back className="rb-text-link"><Icon name="arrow-left"/>{w.all}</a>
     <a className="rb-next-project-link" href={`/case/${next}`}><span><small>{w.next}</small><strong>{name}</strong></span><Icon name="arrow-right"/></a>
   </nav>;
 }

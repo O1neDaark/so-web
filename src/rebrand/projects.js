@@ -1,3 +1,4 @@
+import { booksApp, googlePlay } from './featuredProducts';
 import { content } from './content';
 import { archivePages } from '../archiveData';
 import igms from '../assets/igms-cover.png';
@@ -36,9 +37,9 @@ project('club','Engineering Club','community identity social','',
   ['Помог запустить инженерное сообщество в Самаре и стал одним из организаторов. Разработал логотип, мерч и оформление публикаций.','I helped launch the Samara engineering community, became a co-organizer and designed its logo, merchandise and social posts.'],
   {images:['/showcase/club-shirts.png','/showcase/club-merch.png','/showcase/talk.png'],url:'https://t.me/eClub07/6'});
 project('word','LingoSlide Word','own product ux ai','',
-  ['Android-приложение для изучения и повторения английских слов.','Android app for learning and reviewing English vocabulary.'],{route:'/case/lingoslide',year:2026});
+  ['Android-приложение для изучения и повторения английских слов.','Android app for learning and reviewing English vocabulary.'],{url:googlePlay,route:'/case/lingoslide',year:2026});
 project('lingo','LingoSlide','own product ux ai','',
-  ['Английский через истории, упражнения и личный словарь.','English through stories, exercises and a personal vocabulary list.'],{route:'/case/lingoslide-books',year:2026});
+  ['Английский через истории, упражнения и личный словарь.','English through stories, exercises and a personal vocabulary list.'],{url:booksApp,route:'/case/lingoslide-books',year:2026});
 project('volt','14 Вольт','business identity','',
   ['Оформление автосервиса в 2ГИС. От обложки до историй и карточек услуг.','A 2GIS listing for a repair shop, including the cover, stories and service cards.'],
   {images:['/showcase/volt-banner.png','/showcase/volt.png'],url:'https://2gis.ru/samara/firm/70000001100529554'});
@@ -134,7 +135,7 @@ export const layouts = entries.flatMap((item,index)=>{
     const type=format?.[0]||fallback[medium];
     const label=format?.slice(1)||categories[type];
     const names=item.names.map((name,i)=>files.length===1 ? name : name+' · '+label[i]+(format?'':' '+(n+1)));
-    return {...item,id:item.id+'-'+n,names,tags:[...new Set([...tags,type])],
+    return {...item,parent:item.id,id:item.id+'-'+n,names,tags:[...new Set([...tags,type])],
       images:[src],tone:projects[index].tone};
   });
 });

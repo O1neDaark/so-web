@@ -99,7 +99,7 @@ export function LingoSlideBooksCase({ lang }) {
   const t = featuredProducts[lang];
   return (
     <main className="rb-case rb-books-case" id="main-content" tabIndex={-1}>
-      <a className="rb-text-link rb-back" href="/#now"><Icon name="arrow-left" />{t.back}</a>
+      <a className="rb-text-link rb-back" href="/projects" data-gallery-back><Icon name="arrow-left" />{t.back}</a>
       <section className="rb-books-hero">
         <div className="rb-books-hero-copy">
           <h1 translate="no">{booksName}</h1>
@@ -133,7 +133,7 @@ export function LingoSlideCase({ lang }) {
   const t = content[lang];
   const c = lingoCaseContent[lang];
   return <main className="rb-case rb-lingo-case" id="main-content" tabIndex={-1}>
-    <div id="top" /><a className="rb-text-link rb-back" href="/#now"><Icon name="arrow-left" />{t.back}</a>
+    <div id="top" /><a className="rb-text-link rb-back" href="/projects" data-gallery-back><Icon name="arrow-left" />{t.back}</a>
     <section className="rb-lingo-hero">
       <div className="rb-lingo-hero-copy"><Label>{c.label}</Label><h1>{c.title}</h1><p>{featuredProducts[lang].android}</p><p>{c.lead}</p><div className="rb-actions"><LinkButton href={productSite} external>{c.site}</LinkButton><a className="rb-text-link" href={store} target="_blank" rel="noreferrer">{c.store}<Icon /></a><a className="rb-text-link" href={googlePlay} target="_blank" rel="noreferrer">Google Play<Icon /></a></div><span className="rb-lingo-release"><span className="rb-live-dot" />{c.status}</span></div>
       <div className="rb-lingo-hero-art"><img className="rb-lingo-cover" src="/rebrand/lingoslide-device-home.webp" alt={t.imageAlt} width="1122" height="1402" fetchPriority="high" /></div>

@@ -60,7 +60,7 @@ function Details({item,i,close}) {
   return <dialog ref={dialog} className="pf-detail" aria-labelledby="detail-title"
     onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===dialog.current) close();}}>
     <article>
-      <button className="pf-close" onClick={close} aria-label={i?'Close':'Закрыть'}>×</button>
+      <button type="button" className="pf-close" onClick={close} aria-label={i?'Close':'Закрыть'}>×</button>
       <small>{[item.year,...item.tags.map(tag=>categories[tag][i])].filter(Boolean).join(' · ')}</small>
       <h2 id="detail-title">{item.names[i]}</h2><p>{item.description[i]}</p>
       {item.detail && <p>{item.detail[i]}</p>}
@@ -76,16 +76,28 @@ function Details({item,i,close}) {
 export function Gallery({lang,search,setSearch}) {
   const i = lang==='ru'?0:1;
   const params = new URLSearchParams(search);
-  const category = Object.hasOwn(categories,params.get('category'))?params.get('category'):'all';
+
   const covers = params.get('view')==='covers';
-  const latest = params.get('sort')==='desc';
+  const sort = ['asc','desc'].includes(params.get('sort')) ? params.get('sort') : '';
   const expanded = params.get('mode')==='layouts';
   const source = expanded ? layouts : projects;
+  const filters = Object.entries(categories).filter(([key])=>key==='all'||source.some(p=>p.tags.includes(key)));
+  const category = filters.find(([key])=>key===params.get('category'))?.[0] || 'all';
   const subset = source.filter(p=>category==='all'||p.tags.includes(category));
   const years = [...new Set(subset.map(p=>p.year||'unknown'))];
   const year = years.find(y=>String(y)===params.get('year'));
+  const priority = p => p.url ? 2 : p.route ? 1 : 0;
   const visible = subset.filter(p=>!year||(p.year||'unknown')===year)
-    .sort((a,b)=>a.year && b.year ? (latest?-1:1)*(a.year-b.year) : Number(!!b.year)-Number(!!a.year));
+    .map(p=>{
+      if (expanded || !['stationery','packaging','cards','print'].includes(category)) return p;
+      const image = layouts.find(l=>l.parent===p.id && l.tags.includes(category))?.images[0];
+      return image ? {...p,cover:null,images:[image,...p.images.filter(src=>src!==image)]} : p;
+    })
+    .sort((a,b)=>{
+      if (!sort && priority(a)!==priority(b)) return priority(b)-priority(a);
+      if (!a.year || !b.year) return Number(!!b.year)-Number(!!a.year);
+      return (sort==='asc'?1:-1)*(a.year-b.year);
+    });
   const selected = visible.find(p=>p.id===params.get('project'));
   function link(changes){
     const query=new URLSearchParams(params);
@@ -96,6 +108,9 @@ export function Gallery({lang,search,setSearch}) {
     history.replaceState(history.state,'',link(values));
     setSearch(location.search);
   }
+  function choose(key){
+    change({category:key==='all'?null:key,year:null});
+  }
   return <main className="pf pf-gallery" id="main-content" tabIndex={-1}>
     <a href="/">← {i?'Home':'На главную'}</a>
     <h1>{i?'All projects':'Все работы'}</h1>
@@ -103,27 +118,36 @@ export function Gallery({lang,search,setSearch}) {
       <button aria-pressed={!expanded} onClick={()=>change({mode:null,year:null})}>{i?'Projects':'Проекты'}</button>
       <button aria-pressed={expanded} onClick={()=>change({mode:'layouts',year:null,category:layouts.some(p=>p.tags.includes(category))?category:null})}>{i?'All designs':'Все макеты'}</button>
     </div>
-    <div className="pf-filters">{Object.entries(categories).filter(([key])=>key==="all"||source.some(p=>p.tags.includes(key))).map(([key,label])=>
-      <button key={key} aria-pressed={category===key} onClick={()=>change({category:key==='all'?null:key,mode:['stationery','packaging'].includes(key)?'layouts':params.get('mode'),year:null,view:key==='all'?null:params.get('view')})}>{label[i]}</button>)}</div>
+    <div className="pf-filters">{filters.map(([key,label])=>
+      <button key={key} aria-pressed={category===key} onClick={()=>choose(key)}>{label[i]}</button>)}</div>
+    <select className="pf-category" aria-label={i?'Category':'Категория'} value={category} onChange={e=>choose(e.target.value)}>
+      {filters.map(([key,label])=><option key={key} value={key}>{key==='all'?(i?'All categories':'Все категории'):label[i]}</option>)}
+    </select>
     <div className="pf-tools">
       <strong aria-live="polite">{expanded?(i?'Designs':'Макетов'):(i?'Projects':'Проектов')} · {visible.length}</strong>
       <select aria-label={i?'Year':'Год'} value={year||''} onChange={e=>change({year:e.target.value})}>
         <option value="">{i?'All years':'Все годы'}</option>
         {years.map(y=><option key={y} value={y}>{y==='unknown'?(i?'Undated':'Без даты'):y}</option>)}
       </select>
-      <select aria-label={i?'Order':'Порядок'} value={latest?'desc':''} onChange={e=>change({sort:e.target.value})}>
-        <option value="">{i?'Oldest first':'Сначала старые'}</option><option value="desc">{i?'Newest first':'Сначала новые'}</option>
+      <select aria-label={i?'Order':'Порядок'} value={sort} onChange={e=>change({sort:e.target.value})}>
+        <option value="">{i?'Links first':'Сначала со ссылками'}</option><option value="asc">{i?'Oldest first':'Сначала старые'}</option><option value="desc">{i?'Newest first':'Сначала новые'}</option>
       </select>
       <button onClick={()=>change({view:covers?null:'covers'})}>{covers?(i?'Show descriptions':'С описаниями'):(i?'Covers only':'Только обложки')}</button>
     </div>
-    <div className="pf-grid">{visible.map(p=>
-      <a key={p.id} href={p.images.length||p.icon?link({project:p.id}):p.route} aria-label={p.names[i]}>
+    <div className="pf-grid">{visible.map((p,index)=>
+      <article key={p.id} className="pf-card">
+      <a href={p.images.length||p.icon?link({project:p.id}):p.route} aria-label={p.names[i]}>
         <div className={'pf-cover '+(p.cover?'':'pf-framed')} style={{background:p.tone}}>
-          {p.icon ? <span className="pf-study"><i className={'pi pi-'+p.icon} aria-hidden="true"/>{p.names[i]}</span> : <img src={p.cover||p.images[0]} loading="lazy" alt=""/>}
+          {p.icon ? <span className="pf-study"><i className={'pi pi-'+p.icon} aria-hidden="true"/>{p.names[i]}</span> : <img src={p.cover||p.images[0]} loading={index<3?"eager":"lazy"} alt=""/>}
         </div>
         <h3>{p.names[i]}</h3>
         {!covers&&<p>{p.year&&<b>{p.year} · </b>}{p.description[i]}</p>}
-      </a>)}</div>
+      </a>
+      {p.url && <a className="pf-live" href={p.url} target="_blank" rel="noreferrer"
+        aria-label={(i?'Open external project link for ':'Открыть внешний проект ')+p.names[i]}>
+        {i?'Open project':'Открыть проект'} ↗
+      </a>}
+      </article>)}</div>
     {selected&&<Details item={selected} i={i} close={()=>history.state?.detail?history.back():change({project:null})}/>}
   </main>;
 }
