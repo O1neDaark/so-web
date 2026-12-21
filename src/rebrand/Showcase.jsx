@@ -66,7 +66,8 @@ function Details({item,i,close}) {
       {item.detail && <p>{item.detail[i]}</p>}
       <div className="pf-actions">
         {item.route && <a href={item.route}>{i?'Read case study':'Читать кейс'} →</a>}
-        {item.url && <a href={item.url} target="_blank" rel="noreferrer">{i?'View project':'Посмотреть проект'} ↗</a>}
+        {item.url && <a href={item.url} target="_blank" rel="noreferrer">{item.vk?(i?'2GIS':'2ГИС'):(i?'View project':'Посмотреть проект')} ↗</a>}
+        {item.vk && <a href={item.vk} target="_blank" rel="noreferrer">{i?'VK':'ВКонтакте'} ↗</a>}
       </div>
       {item.images.map((src,n)=><img key={src} src={src} alt={item.names[i]+' · '+(n+1)}/>)}
     </article>
@@ -143,10 +144,10 @@ export function Gallery({lang,search,setSearch}) {
         <h3>{p.names[i]}</h3>
         {!covers&&<p>{p.year&&<b>{p.year} · </b>}{p.description[i]}</p>}
       </a>
-      {p.url && <a className="pf-live" href={p.url} target="_blank" rel="noreferrer"
+      {p.url && <div className="pf-links"><a className="pf-live" href={p.url} target="_blank" rel="noreferrer"
         aria-label={(i?'Open external project link for ':'Открыть внешний проект ')+p.names[i]}>
-        {i?'Open project':'Открыть проект'} ↗
-      </a>}
+        {p.vk?(i?'2GIS':'2ГИС'):(i?'Open project':'Открыть проект')} ↗
+      </a>{p.vk && <a className="pf-live" href={p.vk} target="_blank" rel="noreferrer">{i?'VK':'ВКонтакте'} ↗</a>}</div>}
       </article>)}</div>
     {selected&&<Details item={selected} i={i} close={()=>history.state?.detail?history.back():change({project:null})}/>}
   </main>;

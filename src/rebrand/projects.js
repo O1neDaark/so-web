@@ -40,9 +40,9 @@ project('word','LingoSlide Word','own product ux ai','',
   ['Android-приложение для изучения и повторения английских слов.','Android app for learning and reviewing English vocabulary.'],{url:googlePlay,route:'/case/lingoslide',year:2026});
 project('lingo','LingoSlide','own product ux ai','',
   ['Английский через истории, упражнения и личный словарь.','English through stories, exercises and a personal vocabulary list.'],{url:booksApp,route:'/case/lingoslide-books',year:2026});
-project('volt','14 Вольт','business identity','',
-  ['Оформление автосервиса в 2ГИС. От обложки до историй и карточек услуг.','A 2GIS listing for a repair shop, including the cover, stories and service cards.'],
-  {images:['/showcase/volt-banner.png','/showcase/volt.png'],url:'https://2gis.ru/samara/firm/70000001100529554'});
+project('volt','14 Вольт','business identity social','',
+  ['Оформление автосервиса в 2ГИС и ВКонтакте. Обложки, истории и карточки услуг.','Covers, stories and service cards for a repair shop on 2GIS and VK.'],
+  {images:['/showcase/volt-banner.png','/showcase/volt.png','/archive-assets/real/generator-repair.jpg'],vk:live[2].href,url:'https://2gis.ru/samara/firm/70000001100529554'});
 project('flexi','Flexi · Taxi Aggregator','ux product identity','flexi/08 flexi/02 flexi/03 flexi/07 flexi/12 flexi/13 real/taxi-aggregator',
   ['Концепция приложения для заказа такси. Проработал выбор поездки, состояния интерфейса и фирменный стиль.','Ride booking app concept covering ride selection, interface states and brand identity.'],{year:2026,url:live[1].href});
 const prepared = new Set(entries.map(p=>p.id));
@@ -51,8 +51,8 @@ project('talk',['Как я запустил приложение с ИИ','Build
   ['Провёл встречу Engineering Club. На примере LingoSlide показал, как создать приложение с Codex и развернуть его на сервере.','At Engineering Club I showed how I built LingoSlide with Codex and deployed it to a server.'],{images:['/showcase/talk.png',event],route:'/case/social',url:'https://t.me/eClub07/71'});
 project('landing',['Сайт LingoSlide','LingoSlide website'],'own web ux','',
   ['Лендинг для знакомства с приложениями и выбора платформы.','Product landing page with platform selection.'],{images:['/rebrand/lingoslide-landing.webp'],url:'https://lingoslide.vercel.app/',year:2026});
-project('starter',['Ремонт генераторов','Alternator repair'],'business social cards','real/generator-repair cards/08 cards/12',
-  ['Оформление сообщества и карточки ремонта стартеров и генераторов.','Community design and starter and alternator repair cards.'],{url:live[2].href});
+project('starter',['Ремонт генераторов','Alternator repair'],'business cards','cards/08 cards/12',
+  ['Карточки услуг по ремонту стартеров и генераторов.','Service cards for starter and alternator repairs.']);
 project('fitness',['Фитнес-инструктор','Fitness coach'],'business social','real/fitness-trainer',
   ['Обложка и оформление сообщества персонального тренера.','Cover and community graphics for a personal trainer.'],{url:live[3].href});
 project('sup','SUPSURF','business web ux','web/02 web/10',['Лендинг, каталог и контактные блоки сервиса проката.','Rental landing page, catalog and contact sections.']);
@@ -143,7 +143,7 @@ export const layouts = entries.flatMap((item,index)=>{
     const type=format?.[0]||fallback[medium];
     const label=format?.slice(1)||categories[type];
     const names=item.names.map((name,i)=>files.length===1 ? name : name+' · '+label[i]+(format?'':' '+(n+1)));
-    return {...item,parent:item.id,id:item.id+'-'+n,names,tags:[...new Set([...tags,type])],
+    return {...item,url:item.vk || item.url,vk:null,parent:item.id,id:item.id+'-'+n,names,tags:[...new Set([...tags,type])],
       images:[src],tone:projects[index].tone};
   });
 });

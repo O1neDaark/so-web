@@ -48,7 +48,7 @@
 .pf-grid p{font-size:16px}
 .pf-cover{display:grid;place-items:center;aspect-ratio:1.5;border-radius:14px;overflow:hidden;position:relative}
 .pf-cover img{position:absolute;width:100%;height:100%;object-fit:contain}
-.pf-framed img{width:82%;height:77%;transform:rotate(-5deg);filter:drop-shadow(0 10px 9px #20211f35)}
+.pf-framed img{width:auto;height:auto;max-width:82%;max-height:77%;border-radius:8px;transform:rotate(-5deg);filter:drop-shadow(0 10px 9px #20211f35)}
 @media(prefers-reduced-motion:no-preference){
  .pf-cover img{transition:scale .25s ease}
  .pf-card a:hover img{scale:1.025}
@@ -123,4 +123,8 @@ html:has(.pf-detail[open]){overflow:hidden}
 
 .pf-card {display:flex;flex-direction:column;align-items:flex-start}
 .pf-card>a:first-child {width:100%}
-.pf-card .pf-live {margin-top:auto}
+.pf-links {display:flex;gap:20px;margin-top:auto;flex-wrap:wrap}
+
+:where(main) img:not(.rb-brand-mark) {border-radius:8px}
+.pf-cover:not(.pf-framed) img {border-radius:inherit}
+.pf-detail img {border-radius:8px}
