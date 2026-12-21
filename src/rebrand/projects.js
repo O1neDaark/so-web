@@ -9,7 +9,7 @@ export const categories = {
   product: ['Продуктовый дизайн', 'Product design'], business: ['Коммерция', 'Client work'],
   identity: ['Айдентика', 'Identity'], ai: ['ИИ', 'AI'], community: ['Сообщества', 'Community'],
   web: ['Сайты', 'Web'], social: ['Соцсети', 'Social media'], print: ['Полиграфия', 'Print'],
-  stationery: ['Визитки','Business cards'], packaging: ['Упаковка','Packaging'], lab: ['Эксперименты','Experiments'],
+  presentation: ['Презентации','Presentations'], stationery: ['Визитки','Business cards'], packaging: ['Упаковка','Packaging'], lab: ['Эксперименты','Experiments'],
   cards: ['Карточки товаров', 'Product cards'],
 };
 
@@ -83,12 +83,16 @@ const details = {
   posts: ['Задача публикации — быстро передать одну мысль в ленте. В макете можно рассмотреть, как расставлены акценты между заголовком и изображением.', 'The post focuses on a single idea in the feed, balancing the headline against the image.'],
   print: ['В печатном формате важен порядок чтения. Крупные элементы задают тему, а более мелкий набор раскрывает детали.', 'The print layout uses scale to guide the reader from the main theme to the supporting details.'],
 };
+project('print-12','Harmony Fest','business print','print/12 print/01',
+  ['Афиша фестиваля и серия печатных материалов в едином стиле.','Festival poster and a matching series of printed materials.']);
+project('print-14',['Искусство гармонии и контраста','The art of harmony and contrast'],'business presentation','print/03 print/14',
+  ['Дизайн презентации об искусстве. Титульный слайд и композиция с лоджиями Рафаэля в Эрмитаже.','An art presentation featuring a floral opening slide and the Raphael Loggias at the Hermitage.']);
 const works = [
   ['logos','01','DOSKI'],['logos','04','ЗАгоры','Zagory'],['logos','06','QuantumFlow'],['logos','07 08','PRAGMATICA'],['logos','14','Cozy Food'],
   ['cards','01','Игрушка для собак','Dog toy'],['cards','02 09','Патчи для глаз','Eye patches'],['cards','04','Автокомпрессор','Air compressor'],['cards','07','SUP board'],
   ['cases','06 02 01','Onyx Bank'],['cases','05','Бренд в соцсетях','Brand on social media'],['cases','07','Редизайн сообщества','Community redesign'],['cases','09','Витрина профиля','Profile design'],['cases','12','Презентация сообщества','Community presentation'],
   ['posts','01 09','Точка отсчёта','Starting point'],['posts','03 06','Кофе с собой','Coffee to go'],['posts','04','Volna & Code'],['posts','07 08','Криптовзгляд','Crypto outlook'],
-  ['print','01','Афиша мероприятия','Event poster'],['print','03','Цветочная композиция','Floral composition'],['print','12','Harmony Fest'],['print','14','Журнальный разворот','Editorial spread'],
+
 ];
 for(const [folder, numbers, ru, en=ru] of works){
   const [tags, intro, english] = groups[folder];
@@ -102,6 +106,10 @@ const formats = {
   'logos/03':['packaging','Упаковка','Packaging'],
   'logos/04':['packaging','Фирменная упаковка','Branded packaging'],
   'logos/07':['identity','Вывеска','Signage'],
+  'print/12':['print','Городская афиша','Outdoor poster'],
+  'print/01':['print','Печатные материалы','Printed materials'],
+  'print/14':['presentation','Лоджии Рафаэля','Raphael Loggias'],
+  'print/03':['presentation','Цветочная композиция','Floral composition'],
   'print/04':['print','Буклет IT Camp','IT Camp booklet'],
   'print/06':['print','Обложка буклета','Brochure cover'],
   'print/07':['print','Разворот буклета','Brochure spread'],
