@@ -1,3 +1,4 @@
+import { Gallery } from "./rebrand/Showcase";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RebrandHome, { RebrandHeader, RebrandFooter, LingoSlideCase, LingoSlideBooksCase, RebrandContact } from "./rebrand/Rebrand";
 import { booksName, booksPath, featuredProducts } from "./rebrand/featuredProducts";
@@ -1426,7 +1427,7 @@ const resumeContent = {
         points: [
           "Проектирую архитектуру и интерфейсы AI-продуктов и систем автоматизации: CJM, User Flow, прототипы в Figma.",
           "Создаю сложные B2B-интерфейсы: аналитические дашборды, админ-панели, управление пользователями и статистикой.",
-          "Координирую команду из 5 специалистов: синхронизации, дизайн-ревью, контроль передачи решений в разработку.",
+          "Руковожу командой из более чем семи человек. Распределяю задачи, провожу онбординг и дизайн-ревью, отвечаю за развитие сотрудников.",
           "Работаю с backend, frontend, аналитиками и ML-инженерами, чтобы продуктовая логика не терялась на реализации.",
         ],
       },
@@ -1610,6 +1611,8 @@ function App({ initialLanguage }) {
   );
   const isLingoPage = path.replace(/\/$/, "") === "/case/lingoslide";
   const isBooksPage = path.replace(/\/$/, "") === booksPath;
+  const [search, setSearch] = useState(location.search);
+  const isGallery = path.replace(/\/$/, "") === "/projects";
   const isResumePage = path.replace(/\/$/, "") === "/resume";
   const isIgmsCasePage = path.replace(/\/$/, "") === "/case/igms";
   const isEnterpriseCasePage = path.replace(/\/$/, "") === "/case/enterprise";
@@ -1621,12 +1624,13 @@ function App({ initialLanguage }) {
   const isArchivePage = Boolean(archiveMatch) && archiveNavigation.some(item => item.slug === archiveSlug);
   const isCasePage = isIgmsCasePage || isEnterpriseCasePage || isDiagnosticsCasePage || isRagCasePage || isSocialCasePage;
   const isHomePage = path === "/";
-  const isNotFound = !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage && !isBooksPage;
+  const isNotFound = !isGallery && !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage && !isBooksPage;
   const pageMeta = (() => {
     const homeTitle = lang === "ru" ? "Сергей Остаев — создание и запуск цифровых продуктов" : "Sergey Ostaev — building and launching digital products";
     if (isNotFound) return { title: lang === "ru" ? "Страница не найдена" : "Page not found", description: lang === "ru" ? "Перейдите к актуальным проектам Сергея Остаева." : "Explore Sergey Ostaev’s current projects." };
+    if (isGallery) return { title: lang==="ru"?"Все работы":"All projects", description: homeTitle };
     if (isHomePage) return { title: homeTitle, description: rebrandContent[lang].lead + " " + rebrandContent[lang].intro };
-    if (isLingoPage) return { title: "LingoSlide", description: rebrandContent[lang].caseLead };
+    if (isLingoPage) return { title: "LingoSlide Word", description: rebrandContent[lang].caseLead };
     if (isBooksPage) return { title: booksName, description: featuredProducts[lang].booksText };
     if (isResumePage) return { title: `${resumeContent[lang].title} — ${t.resumeButton}`, description: resumeContent[lang].summary };
     if (isIgmsCasePage) return { title: igmsCase[lang].title, description: igmsCase[lang].subtitle };
@@ -1702,7 +1706,12 @@ function App({ initialLanguage }) {
   }, [lang, path, isResumeOpen]);
 
   useEffect(() => {
-    const handleNavigation = () => setPath(window.location.pathname);
+    const handleNavigation = () => {
+      setPath(location.pathname);
+      setSearch(location.search);
+      const y = history.state?.scrollY;
+      if (y != null) requestAnimationFrame(() => window.scrollTo({top:y, behavior:"instant"}));
+    };
     window.addEventListener("popstate", handleNavigation);
     return () => window.removeEventListener("popstate", handleNavigation);
   }, []);
@@ -1725,7 +1734,16 @@ function App({ initialLanguage }) {
 
       const routeChanged = url.pathname !== window.location.pathname;
       event.preventDefault();
-      window.history.pushState({}, "", `${url.pathname}${url.search}${url.hash}`);
+      if (history.state?.fromGallery && ["/#cases","/#now"].includes(url.pathname+url.hash)) {
+        history.back();
+        return;
+      }
+      const gallery = location.pathname.startsWith("/projects");
+      const detail = !routeChanged && gallery && url.searchParams.has("project");
+      history.replaceState({...history.state, scrollY:window.scrollY}, "");
+      history.pushState({detail, fromGallery:gallery && url.pathname.startsWith("/case/")}, "", url.href);
+      setSearch(url.search);
+      if (detail) return;
       setPath(url.pathname);
       setIsResumeOpen(false);
 
@@ -1775,6 +1793,8 @@ function App({ initialLanguage }) {
       <RebrandHeader lang={lang} setLang={setLang} path={path} />
       {isNotFound ? (
         <NotFound lang={lang} />
+      ) : isGallery ? (
+        <Gallery lang={lang} search={search} setSearch={setSearch} />
       ) : isLingoPage ? (
         <LingoSlideCase lang={lang} />
       ) : isBooksPage ? (
@@ -2058,14 +2078,14 @@ function ResumePage({ data, isModal = false }) {
             <figure className="resume-photo">
               <img src={resumePortrait} alt={data.photoAlt} />
             </figure>
-            <a className="resume-download" href={data.pdfHref} download>
-              <span className="resume-download-icon"><PrimeIcon name="pi-download" /></span>
-              <span>
-                <strong>{data.downloadLabel}</strong>
-                <small>{data.downloadHint}</small>
-              </span>
-              <PrimeIcon name="pi-arrow-down-right" />
-            </a>
+            <div className="cv-files">
+              <strong>{data.downloadLabel}</strong>
+              <div>{['ru','en'].map(code => (
+                <a key={code} href={resumeContent[code].pdfHref} download lang={code}>
+                  <PrimeIcon name="pi-download" /> {code==='ru'?'Русский':'English'}
+                </a>
+              ))}</div>
+            </div>
             <div className="resume-contact-card">
               {data.contacts.map(([label, value, href]) => (
                 <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" key={label}>

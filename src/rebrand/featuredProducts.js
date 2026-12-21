@@ -1,6 +1,6 @@
 export const booksApp = 'https://t.me/LingoSlide_app';
 export const booksPath = '/case/lingoslide-books';
-export const booksName = 'LingoSlide Mini App';
+export const booksName = 'LingoSlide';
 export const googlePlay = 'https://play.google.com/store/apps/details?id=app.lingoslide';
 
 export const featuredProducts = {

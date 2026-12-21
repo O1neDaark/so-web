@@ -3,7 +3,7 @@ export const productSite = 'https://lingoslide.vercel.app/';
 export const lingoCaseContent = {
   ru: {
     label: 'СОБСТВЕННЫЙ ПРОДУКТ / PRODUCT DESIGN + AI DELIVERY',
-    title: 'LingoSlide — мой продукт от идеи до релиза.',
+    title: 'LingoSlide Word — мой продукт от идеи до релиза.',
     lead: 'За месяц личная потребность превратилась в образовательное приложение. Я определил продуктовую концепцию, спроектировал логику обучения и все взаимодействия, отрисовал интерфейс и довёл обновление до релиза.',
     site: 'Открыть сайт продукта', store: 'Смотреть в RuStore', status: 'Версия 1.1.0 опубликована',
     facts: [['34 дня','от идеи до второй версии'],['5000','слов от A1 до C1'],['16','нативных языковых направлений'],['240 / 240','Flutter-тестов прошли']],
@@ -37,10 +37,10 @@ export const lingoCaseContent = {
     proofLabel: '06 / РЕЛИЗ', proofTitle: 'Проект прошёл путь до production.',
     proofText: 'Финальная версия прошла статический анализ, 240 Flutter-тестов, проверку миграций и runtime smoke на Android API 36. Сборки APK и Android App Bundle проверены отдельно. Версия 1.1.0 опубликована в Google Play и RuStore.',
     resultLabel: 'ИТОГ', resultTitle: 'Один человек может отвечать за продукт целиком.',
-    resultText: 'LingoSlide показал мой рабочий подход: разобраться в системе, принять продуктовые решения, спроектировать интерфейс и довести изменения до выпуска. ИИ помог с реализацией, а за направление, критерии приёмки и результат отвечал я.', galleryCaption: 'Экраны LingoSlide из версии 1.1.0',
+    resultText: 'LingoSlide Word показал мой рабочий подход: разобраться в системе, принять продуктовые решения, спроектировать интерфейс и довести изменения до выпуска. ИИ помог с реализацией, а за направление, критерии приёмки и результат отвечал я.', galleryCaption: 'Экраны LingoSlide Word из версии 1.1.0',
   },
   en: {
-    label: 'OWN PRODUCT / PRODUCT DESIGN + AI DELIVERY', title: 'LingoSlide. From idea to release.',
+    label: 'OWN PRODUCT / PRODUCT DESIGN + AI DELIVERY', title: 'LingoSlide Word. From idea to release.',
     lead: 'In one month, a personal need became a learning app. I defined the product concept, designed the learning logic and every interaction, created the interface and took the update through release.',
     site: 'Open the product website', store: 'View on RuStore', status: 'Version 1.1.0 released',
     facts: [['34 days','from idea to version two'],['5,000','words from A1 to C1'],['16','native language tracks'],['240 / 240','Flutter tests passed']],
@@ -74,6 +74,6 @@ export const lingoCaseContent = {
     proofLabel: '06 / RELEASE', proofTitle: 'The project reached production.',
     proofText: 'Version 1.1.0 passed static analysis, 240 Flutter tests, migration checks and a smoke test on Android API 36. I verified the APK and Android App Bundle separately before publishing the release on Google Play and RuStore.',
     resultLabel: 'OUTCOME', resultTitle: 'One person can own the whole product.',
-    resultText: 'LingoSlide shows how I work: understand the system, make product decisions, design the interface and take changes through release. AI helped with implementation. I set the direction and acceptance criteria and took responsibility for the result.', galleryCaption: 'LingoSlide screens from version 1.1.0',
+    resultText: 'LingoSlide Word shows how I work: understand the system, make product decisions, design the interface and take changes through release. AI helped with implementation. I set the direction and acceptance criteria and took responsibility for the result.', galleryCaption: 'LingoSlide Word screens from version 1.1.0',
   },
 };

@@ -6,6 +6,7 @@ import "primeicons/primeicons.css";
 import "./styles.css";
 import "./rebrand/rebrand.css";
 import "./rebrand/polish.css";
+import "./rebrand/showcase.css";
 
 inject({ mode: "auto" });
 
