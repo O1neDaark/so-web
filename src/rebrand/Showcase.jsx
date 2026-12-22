@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Recordings } from './Club';
 import { booksApp, booksPath } from './featuredProducts';
 import { categories, projects, layouts } from './projects';
 
@@ -23,7 +24,7 @@ export function PortfolioHome({lang}) {
   const i = ru ? 0 : 1;
   const all = <a href="/projects">{ru?'Все работы':'All projects'} ↗</a>;
   return <div className="pf" id="top">
-    <section className="pf-hero" id="about">
+    <section className="pf-hero">
       <div>
         <h1>{ru?'Создаю продукты.':'I build products.'}<br/><em>{ru?'Веду команду.':'I lead a team.'}</em></h1>
         <p>{ru?'Я Сергей Остаев. С 2019 года работаю с цифровыми сервисами. Сейчас руковожу направлением автоматизации, проектирую интерфейсы и выпускаю свои приложения.':'I’m Sergey Ostaev. I’ve worked on digital services since 2019. Today I lead automation projects, design interfaces and ship my own apps.'}</p>
@@ -47,6 +48,8 @@ export function PortfolioHome({lang}) {
         </a>)}</div>
       <a className="pf-index" href="/projects">{ru?'Все работы за 2019–2026 годы':'All work from 2019–2026'} <em>↗</em></a>
     </section>
+    <Recordings lang={lang}/>
+    <Education lang={lang}/>
   </div>;
 }
 
@@ -69,6 +72,7 @@ function Details({item,i,close}) {
         {item.url && <a href={item.url} target="_blank" rel="noreferrer">{item.vk?(i?'2GIS':'2ГИС'):(i?'View project':'Посмотреть проект')} ↗</a>}
         {item.vk && <a href={item.vk} target="_blank" rel="noreferrer">{i?'VK':'ВКонтакте'} ↗</a>}
       </div>
+      {item.video && <Recordings lang={i?'en':'ru'} group={item.video} compact/>}
       {item.images.map((src,n)=><img key={src} src={src} alt={item.names[i]+' · '+(n+1)}/>)}
     </article>
   </dialog>;
@@ -95,6 +99,8 @@ export function Gallery({lang,search,setSearch}) {
       return image ? {...p,cover:null,images:[image,...p.images.filter(src=>src!==image)]} : p;
     })
     .sort((a,b)=>{
+      const rank=p=>p.rank||(p.id==='word'?1:p.id==='lingo'?2:99);
+      if(!sort&&rank(a)!==rank(b))return rank(a)-rank(b);
       if (!sort && priority(a)!==priority(b)) return priority(b)-priority(a);
       if (!a.year || !b.year) return Number(!!b.year)-Number(!!a.year);
       return (sort==='asc'?1:-1)*(a.year-b.year);
@@ -144,11 +150,36 @@ export function Gallery({lang,search,setSearch}) {
         <h3>{p.names[i]}</h3>
         {!covers&&<p>{p.year&&<b>{p.year} · </b>}{p.description[i]}</p>}
       </a>
-      {p.url && <div className="pf-links"><a className="pf-live" href={p.url} target="_blank" rel="noreferrer"
+      {(p.url||p.video) && <div className="pf-links">{p.url && <a className="pf-live" href={p.url} target="_blank" rel="noreferrer"
         aria-label={(i?'Open external project link for ':'Открыть внешний проект ')+p.names[i]}>
         {p.vk?(i?'2GIS':'2ГИС'):(i?'Open project':'Открыть проект')} ↗
-      </a>{p.vk && <a className="pf-live" href={p.vk} target="_blank" rel="noreferrer">{i?'VK':'ВКонтакте'} ↗</a>}</div>}
+      </a>}{p.video && <a className="pf-live" href={link({project:p.id})}>▶ {i?"Watch video":"Смотреть видео"}</a>}{p.vk && <a className="pf-live" href={p.vk} target="_blank" rel="noreferrer">{i?'VK':'ВКонтакте'} ↗</a>}</div>}
       </article>)}</div>
     {selected&&<Details item={selected} i={i} close={()=>history.state?.detail?history.back():change({project:null})}/>}
   </main>;
+}
+
+const courses = [
+  [2025,'Сириус','Sirius','Передовые ИТ-технологии · 80 часов','Advanced IT technologies · 80 hours'],
+  [2024,'OTUS','OTUS','Системный аналитик. Basic · 172 ак. часа','Systems Analyst. Basic · 172 academic hours'],
+  [2022,'Digital Art Club','Digital Art Club','Основы 3D Blender','3D Blender fundamentals','blender'],
+  [2021,'Логомашина','Logomachine','Марафон по фирменному стилю','Brand identity workshop','logomachine'],
+  [2021,'DISKILL','DISKILL','Logo Start · 18 часов','Logo Start · 18 hours','logo'],
+  [2021,'DISKILL','DISKILL','Illustration Start · 18 часов','Illustration Start · 18 hours','illustration'],
+];
+function Education({lang}) {
+  const ru=lang==='ru';
+  const [certificate,setCertificate]=useState(null);
+  const preview=useRef(null);
+  useEffect(()=>{if(certificate)preview.current.showModal()},[certificate]);
+  return <section id="about" className="pf-education">
+    <h2>{ru?'Обо мне':'About me'}</h2>
+    <p>{ru?'В работе мне важны две вещи — создавать что-то своё и помогать другим расти. В команде я разбираю с коллегами их решения, с 26 июня по 20 декабря 2026 года был одним из трёх организаторов Engineering Club. Помог развить сообщество с нуля и наладить встречи. Затем вышел из состава, чтобы сосредоточиться на собственном проекте.':'I care about making things and helping people grow. I review design decisions with my team and share lessons from my own projects at Engineering Club meetups.'}</p>
+    <h3>{ru?'Обучение и сертификаты':'Training and certificates'}</h3>
+    {courses.map(([year,school,en,title,english,file])=><div className="pf-course" key={title}>
+      <time>{year}</time><strong>{ru?title:english}</strong><span>{ru?school:en}</span>
+      {file?<button onClick={()=>setCertificate(file)}>{ru?'Сертификат':'Certificate'} ↗</button>:<span>{ru?'Повышение квалификации':'Professional development'}</span>}
+    </div>)}
+    {certificate&&<dialog ref={preview} className="pf-detail" onCancel={()=>setCertificate(null)} onClick={e=>{if(e.target===preview.current)setCertificate(null)}}><article><button className="pf-close" onClick={()=>setCertificate(null)}>×</button><img src={'/collection/course-'+certificate+'.webp'} alt="Certificate"/></article></dialog>}
+  </section>;
 }

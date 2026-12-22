@@ -128,3 +128,55 @@ html:has(.pf-detail[open]){overflow:hidden}
 :where(main) img:not(.rb-brand-mark) {border-radius:8px}
 .pf-cover:not(.pf-framed) img {border-radius:inherit}
 .pf-detail img {border-radius:8px}
+
+.pf-films,.pf-education,.pf-chapter {margin-top:76px;scroll-margin-top:28px}
+.pf-playlist,.pf-chapter {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pf-playlist {margin-top:26px}
+.pf-playlist button {display:flex;align-items:center;text-align:left;gap:18px;font-size:18px;line-height:1.35;font-weight:650;padding:22px;border-radius:14px}
+.pf-playlist button span:first-child {background:#20211f;color:white;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;font-size:14px}
+.pf-playlist button[aria-pressed=true] span:first-child {background:#bd391a}
+.pf-playlist small {display:block;font-weight:500;margin-top:5px;font-size:14px}
+.pf-player {margin-top:18px}
+.pf-player iframe {width:100%;display:block;aspect-ratio:16/9;border:0;border-radius:14px;background:#151515}
+.pf-player.is-portrait iframe {display:block;width:min(100%,390px);aspect-ratio:9/16;max-height:70dvh;margin:auto}
+.pf-player>div {display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.pf-education h3 {margin:36px 0 20px}
+.pf-education h3::after {display:none}
+.pf-education p {max-width:740px}
+.pf-course {display:grid;grid-template-columns:60px 2fr 1fr 1.15fr;align-items:center;gap:16px;border-top:1px solid #20211f30;padding:18px 0}
+.pf-course>:last-child {text-align:right}
+.pf-course a,.pf-chapter>div>a {color:#af3615}
+.pf-chapter {gap:5%;align-items:center;border-top:1px solid #20211f30;padding-top:46px}
+.pf-chapter img {display:block;width:auto;max-width:100%;max-height:540px;justify-self:center;border-radius:8px}
+.pf-chapter p {font-size:18px}
+.pf-chapter>div>a {display:inline-block;margin-top:20px}
+.pf-club-photos {display:flex;gap:12px;margin:36px 0}
+.pf-club-photos img {width:calc((100% - 24px)/3);aspect-ratio:1.25;object-fit:cover}
+@media(max-width:760px){
+  .pf-films,.pf-education,.pf-chapter {margin-top:46px}
+  .pf-playlist,.pf-chapter {grid-template-columns:1fr;gap:14px}
+  .pf-playlist button {font-size:16px;padding:14px}
+  .pf-course {grid-template-columns:1fr auto;gap:8px;font-size:14px}
+  .pf-course strong {grid-column:1/-1;grid-row:1;font-size:16px}
+  .pf-course time {grid-area:2/2;text-align:right}
+  .pf-course>:last-child {grid-column:1/-1;text-align:left;padding-block:6px}
+  .pf-chapter {padding-top:28px}
+  .pf-club-photos {display:grid;grid-template-columns:1fr 1fr}
+  .pf-club-photos img {width:100%}
+  .pf-club-photos img:first-child {grid-column:1/-1}
+  .pf-player iframe {min-height:240px}
+}
+
+html:has(.pf-screen[open]) {overflow:hidden}
+.pf-detail .pf-films {margin-top:26px}
+.pf-detail .pf-films h3::after {display:none}
+.pf-detail .pf-playlist {grid-template-columns:1fr;gap:8px;margin-top:12px}
+.pf-detail .pf-playlist button {padding:10px 14px;font-size:16px;gap:12px}
+.pf-detail .pf-playlist small {margin:2px 0 0;padding:0}
+.pf-screen {position:fixed;inset:0;margin:auto;padding:0;width:min(960px,95vw);max-width:95vw;max-height:94dvh;border:0;border-radius:14px;background:#faf9f6;overscroll-behavior:contain}
+.pf-screen::backdrop {background:#121313cb}
+.pf-screen .pf-player {margin:0;padding:12px}
+.pf-screen iframe {max-height:calc(94dvh - 92px);min-height:0;border-radius:8px}
+.pf-screen:has(.is-portrait) {width:min(420px,95vw)}
+.pf-screen .pf-player>div {padding:0 4px;gap:8px;font-size:14px}
+@media(max-width:480px){.pf-screen .pf-player {padding:6px 6px 12px}.pf-screen .pf-player>div {font-size:13px}}
