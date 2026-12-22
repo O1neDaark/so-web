@@ -56,8 +56,8 @@ export function RebrandHeader({ lang, setLang, path }) {
     return () => document.removeEventListener('keydown', escape);
   }, [open]);
 
-  const ids = ['/', '/projects', '/#about', '/resume'];
-  const labels = lang === 'ru' ? ['Главная','Все работы','Обо мне','Резюме'] : ['Home','All projects','About','CV'];
+  const ids = ['/', '/projects', '/posts', '/#about', '/resume'];
+  const labels = lang === 'ru' ? ['Главная','Все работы','Статьи','Обо мне','Резюме'] : ['Home','All projects','Articles','About','CV'];
 
   return (
     <>

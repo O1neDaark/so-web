@@ -1,3 +1,4 @@
+import {PostList} from "./Posts";
 import React, { useEffect, useRef, useState } from 'react';
 import { Recordings } from './Club';
 import { booksApp, booksPath } from './featuredProducts';
@@ -50,6 +51,7 @@ export function PortfolioHome({lang}) {
     </section>
     <Recordings lang={lang}/>
     <Education lang={lang}/>
+    <PostList lang={lang}/>
   </div>;
 }
 

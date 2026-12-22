@@ -1,3 +1,4 @@
+import Posts, {posts} from "./rebrand/Posts";
 import { Gallery } from "./rebrand/Showcase";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import RebrandHome, { RebrandHeader, RebrandFooter, LingoSlideCase, LingoSlideBooksCase, RebrandContact } from "./rebrand/Rebrand";
@@ -1427,6 +1428,8 @@ function App({ initialLanguage }) {
   const isLingoPage = path.replace(/\/$/, "") === "/case/lingoslide";
   const isBooksPage = path.replace(/\/$/, "") === booksPath;
   const [search, setSearch] = useState(location.search);
+  const isPosts = path.startsWith("/posts");
+  const article = posts.find(p=>path==="/posts/"+p.slug);
   const isGallery = path.replace(/\/$/, "") === "/projects";
   const isResumePage = path.replace(/\/$/, "") === "/resume";
   const isIgmsCasePage = path.replace(/\/$/, "") === "/case/igms";
@@ -1439,10 +1442,11 @@ function App({ initialLanguage }) {
   const isArchivePage = Boolean(archiveMatch) && archiveNavigation.some(item => item.slug === archiveSlug);
   const isCasePage = isIgmsCasePage || isEnterpriseCasePage || isDiagnosticsCasePage || isRagCasePage || isSocialCasePage;
   const isHomePage = path === "/";
-  const isNotFound = !isGallery && !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage && !isBooksPage;
+  const isNotFound = !isPosts && !isGallery && !isHomePage && !isResumePage && !isCasePage && !isArchivePage && !isLingoPage && !isBooksPage;
   const pageMeta = (() => {
     const homeTitle = lang === "ru" ? "Сергей Остаев — создание и запуск цифровых продуктов" : "Sergey Ostaev — building and launching digital products";
     if (isNotFound) return { title: lang === "ru" ? "Страница не найдена" : "Page not found", description: lang === "ru" ? "Перейдите к актуальным проектам Сергея Остаева." : "Explore Sergey Ostaev’s current projects." };
+    if(isPosts)return {title:article?.title||"Статьи Сергея Остаева",description:article?.description||"Дизайн, приложения и ИИ"};
     if (isGallery) return { title: lang==="ru"?"Все работы":"All projects", description: homeTitle };
     if (isHomePage) return { title: homeTitle, description: rebrandContent[lang].lead + " " + rebrandContent[lang].intro };
     if (isLingoPage) return { title: "LingoSlide Word", description: rebrandContent[lang].caseLead };
@@ -1610,6 +1614,7 @@ function App({ initialLanguage }) {
       <RebrandHeader lang={lang} setLang={setLang} path={path} />
       {isNotFound ? (
         <NotFound lang={lang} />
+      ) : isPosts ? (<Posts slug={path.split("/")[2]} lang={lang}/>
       ) : isGallery ? (
         <Gallery lang={lang} search={search} setSearch={setSearch} />
       ) : isLingoPage ? (
